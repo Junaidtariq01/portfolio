@@ -184,7 +184,6 @@ function useDayNightCycle() {
   return data;
 }
 
-
 // ==========================
 // TEST MODE
 // ==========================
@@ -192,7 +191,7 @@ function useDayNightCycle() {
 //   const TEST_MODE = true; // false = real local time
 
 //   const TEST_TIME = {
-//     hour: 10, // 0-23
+//     hour: 12, // 0-23
 //     minute: 0,
 //     second: 0,
 //   };
@@ -307,8 +306,11 @@ const Skills: React.FC = () => {
     [],
   );
 
-  const { cargoSkills, bedTop, bedRight, middleWheelX, rearWheelX } =
-    createCargoLayout(skills);
+  // OPTIMIZATION: Wrapped in useMemo so the truck math doesn't re-run every single second
+  const { cargoSkills, bedTop, bedRight, middleWheelX, rearWheelX } = React.useMemo(
+    () => createCargoLayout(skills),
+    []
+  );
 
   const { isDay, progress } = useDayNightCycle();
   const startX = 50;
@@ -320,7 +322,8 @@ const Skills: React.FC = () => {
   const horizonY = 200;
 
   // Arc height (radius)
-  const arcHeight = 200;
+  // FIXED: Reduced from 200 to 130 so the sun peaks at y=70, keeping its 65px radius glow fully visible
+  const arcHeight = 130; 
 
   // semicircle
   const y = horizonY - Math.sin(progress * Math.PI) * arcHeight;

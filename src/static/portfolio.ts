@@ -19,7 +19,7 @@ export const projects: projectProps[] = [
   {
     id: 2,
     title: "Agentic AI Application for Business Growth",
-    deployURL: "",
+    deployURL: "https://agentic-ai-for-business.vercel.app",
     gitURL: "https://github.com/Junaidtariq01",
     content:
       "AI-driven lead generation platform that identifies, analyzes, and prioritizes potential business opportunities within targeted regions. Uses autonomous agents to evaluate lead quality, market relevance, and growth potential, delivering actionable recommendations for strategic business expansion.",

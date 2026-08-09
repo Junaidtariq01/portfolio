@@ -38,7 +38,7 @@ const PortfolioCard = ({
     return (
       <div className="flex flex-col md:flex-row gap-6 bg-white rounded-xl overflow-hidden hover:shadow-lg transition-all duration-300">
         <div className="relative w-full md:w-64 h-48 md:h-auto">
-          <Image src={thumbnail} alt={title} fill className="object-cover" />
+          <Image src={thumbnail} alt={title} fill sizes="(max-width: 768px) 100vw, 768px" className="object-cover" />
         </div>
         <div className="flex-1 p-6 flex flex-col">
           <div className="flex items-center gap-2 mb-2">
