@@ -1,5 +1,5 @@
 "use client";
-
+import { Analytics } from "@vercel/analytics/next"
 import Loader from "@/components/Loader";
 import ScrollToTop from "@/components/ScrollToTop";
 import dynamic from "next/dynamic";
@@ -57,6 +57,7 @@ const Footer = dynamic(() => import("@/sections/Footer"), {
 export default function Page() {
   return (
     <main>
+      <Analytics/>
       <Hero />
       <About />
       <Services />
