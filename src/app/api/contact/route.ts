@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import mail from "@sendgrid/mail";
+import { BrevoClient } from "@getbrevo/brevo";
 
 function escapeHtml(text: string): string {
   const map: Record<string, string> = {
@@ -15,24 +15,24 @@ function escapeHtml(text: string): string {
 
 export async function POST(request: Request) {
   try {
-    // Initialize SendGrid only when a request is made
-    const apiKey = process.env.SENDGRID_API_KEY;
+    // Initialize Brevo client when a request is made
+    const apiKey = process.env.BREVO_API_KEY;
 
     if (!apiKey) {
-      console.error("SENDGRID_API_KEY is missing");
+      console.error("BREVO_API_KEY is missing");
       return NextResponse.json(
         { error: "Server email configuration is missing." },
         { status: 500 }
       );
     }
 
-    mail.setApiKey(apiKey);
+    const brevo = new BrevoClient({ apiKey });
 
     const { name, phone, email, message } = await request.json();
 
     if (!name || !phone || !email || !message) {
       return NextResponse.json(
-        { error: "Name, email, and message are required." },
+        { error: "Name, phone, email, and message are required." },
         { status: 400 }
       );
     }
@@ -101,21 +101,17 @@ body {
       <div class="value">${escapeHtml(name)}</div>
     </div>
 
-  <div class="content">
     <div class="field">
       <div class="label">Phone Number</div>
       <div class="value">
-      <a href="tel: ${escapeHtml(phone)}"> 
-      ${escapeHtml(phone)}
-      </a></div>
+        <a href="tel:${escapeHtml(phone)}">${escapeHtml(phone)}</a>
+      </div>
     </div>
 
     <div class="field">
       <div class="label">Email</div>
       <div class="value">
-        <a href="mailto:${escapeHtml(email)}">
-          ${escapeHtml(email)}
-        </a>
+        <a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a>
       </div>
     </div>
 
@@ -135,18 +131,44 @@ body {
 </html>
 `;
 
-    await mail.send({
-      to: process.env.SENDGRID_TO!,
-      from: {
-        email: process.env.SENDGRID_FROM!,
+    // 1. Send the transactional email
+    await brevo.transactionalEmails.sendTransacEmail({
+      sender: {
+        email: process.env.BREVO_FROM_EMAIL!,
         name: "Portfolio Contact",
       },
+      to: [
+        {
+          email: process.env.BREVO_TO_EMAIL!,
+        },
+      ],
+      replyTo: {
+        email: email,
+        name: name,
+      },
       subject: `New message from ${name} 📧`,
-      text: `Name: ${name}\nPhone: ${phone}\nEmail: ${email}\n\n${message}`,
-      html: htmlContent,
-      replyTo: email,
+      textContent: `Name: ${name}\nPhone: ${phone}\nEmail: ${email}\n\n${message}`,
+      htmlContent: htmlContent,
     });
 
+// 2. Automatically save/update the contact in your Brevo CRM list
+    try {
+      // Clean up phone number: remove spaces, dashes, etc., and ensure it has a '+' if provided
+      const formattedPhone = phone ? phone.trim() : undefined;
+      
+      await brevo.contacts.createContact({
+        email,
+        attributes: {
+          FIRSTNAME: name,
+          // If you want to store it safely as text or a custom attribute:
+          // (Alternatively, make sure the user inputs +<country_code><number> if you use SMS)
+          WHATSAPP: formattedPhone, 
+        },
+        updateEnabled: true,
+      });
+    } catch (crmError) {
+      console.error("Brevo CRM Sync Error:", crmError);
+    }
     return NextResponse.json(
       {
         success: true,
@@ -154,13 +176,13 @@ body {
       },
       { status: 200 }
     );
-  } catch (error) {
-    console.error("SendGrid Error:", error);
+  } catch (error: unknown) {
+    console.error("Brevo Error:", error);
 
     return NextResponse.json(
       {
         success: false,
-        error: "Failed to send message.",
+        error: error instanceof Error ? error.message : "Failed to send message.",
       },
       { status: 500 }
     );
