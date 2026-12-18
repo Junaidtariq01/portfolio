@@ -1,154 +1,155 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
-import { useState } from "react";
-import { Calendar, ShoppingBag } from "lucide-react";
+import { Calendar, ShoppingBag, ArrowRight, Sparkles } from "lucide-react";
 import AnimatedCounter from "@/components/AnimatedCounter";
+import {
+  GlassCard,
+  MagneticButton,
+  Reveal,
+} from "@/components/ui/MotionPrimitives";
+
+const stats = [
+  {
+    id: "years-of-experience",
+    value: 2,
+    suffix: "+",
+    label: "Years of experience",
+    description: "Shipping full-stack web apps & AI integrations",
+    icon: Calendar,
+  },
+  {
+    id: "projects-done",
+    value: 10,
+    suffix: "+",
+    label: "Projects completed",
+    description: "From MERN platforms to agentic AI workflows",
+    icon: ShoppingBag,
+  },
+];
 
 const About = () => {
-  const [isDesktopLoaded, setDesktopLoaded] = useState(false);
-  const [isMobileLoaded, setMobileLoaded] = useState(false);
+  const scrollToContact = () => {
+    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
     <section
       id="about"
-      className="min-h-screen py-4 lg:py-8 flex flex-col gap-4 sm:gap-6 md:gap-8 justify-center items-center  w-full z-0"
+      className="section-wash relative py-20 lg:py-28 flex flex-col gap-12 lg:gap-16 justify-center items-center w-full"
       aria-labelledby="about-heading"
     >
-      <div className="px-4 md:px-0 flex flex-col gap-8 lg:gap-0 lg:flex-row-reverse items-center justify-center sm:justify-between w-full sm:w-full md:w-4/5 lg:w-4/5 mx-auto">
+      <div className="px-4 sm:px-6 lg:px-0 flex flex-col gap-12 lg:gap-16 lg:flex-row-reverse items-center justify-between w-full lg:w-[85%] max-w-7xl mx-auto">
         {/* Text Content */}
-        <motion.div
-          initial={{ opacity: 0, y: 100 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="flex flex-col gap-6"
-          aria-live="polite"
-        >
-          <span className="text-base font-normal uppercase leading-8 text-[var(--text-primary)]">
-            Junaid Tariq
+        <Reveal variant="fade-left" className="flex flex-col gap-6 max-w-xl">
+          <span className="glass-pill w-fit px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent)] inline-flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5" />
+            About Me
           </span>
 
-          <h1
+          <h2
             id="about-heading"
-            className="lg:text-5xl text-3xl sm:text-4xl md:text-4xl font-bold text-[var(--text-secondary)] leading-snug tracking-tight max-w-lg"
+            className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[var(--text-heading)] leading-tight tracking-tight"
           >
-            Full Stack Engineer
-          </h1>
+            Engineering with{" "}
+            <span className="text-gradient">Precision &amp; Creativity</span>
+          </h2>
 
-          <p className="text-sm font-normal leading-6 opacity-65 text-[var(--text-secodary)] max-w-lg">
+          <p className="text-sm sm:text-base leading-7 text-[var(--text-body)]">
             From UI/UX design to server logic and databases, I architect and
             develop end-to-end solutions that are performant, maintainable, and
-            user-focused—bridging creativity with technical precision.
+            user-focused—bridging creative interfaces with rock-solid technical
+            foundations.
           </p>
 
-          <motion.button
-            initial={{ scale: 1 }}
-            whileHover={{ scale: 1.1 }}
-            transition={{ duration: 0.5, ease: "easeInOut" }}
-            className="w-[154px] h-[48px] bg-[var(--text-primary)] uppercase text-sm text-white font-black rounded-md"
-            aria-label="See my portfolio work"
-          >
-            About me
-          </motion.button>
-        </motion.div>
+          <div className="flex flex-wrap gap-2.5">
+            {["Clean Architecture", "Responsive UX", "AI Workflows", "Fast APIs"].map(
+              (trait) => (
+                <span
+                  key={trait}
+                  className="glass-pill px-3.5 py-1.5 rounded-full text-xs font-medium text-[var(--text-body)]"
+                >
+                  {trait}
+                </span>
+              )
+            )}
+          </div>
+
+          <div className="pt-2">
+            <MagneticButton
+              onClick={scrollToContact}
+              ariaLabel="Connect with Junaid Tariq"
+              className="btn-gradient h-12 px-7 rounded-full text-sm font-bold inline-flex items-center gap-2"
+            >
+              <span>Let&apos;s Collaborate</span>
+              <ArrowRight className="w-4 h-4" />
+            </MagneticButton>
+          </div>
+        </Reveal>
 
         {/* Image Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 100 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="w-full flex lg:justify-start justify-center items-center"
-        >
-          {/* Desktop Image */}
-          <div className="hidden md:block relative">
-            {!isDesktopLoaded && (
-              <div className="h-[554px] w-[568px] bg-gray-200 animate-pulse rounded-lg" />
-            )}
-            <Image
-              loading="lazy"
-              unoptimized
-              width={2000}
-              height={2000}
-              src="/images/about-desktop.webp"
-              alt="Junaid Tariq - Full Stack Developer, standing with laptop and code snippets in the background"
-              className={`h-[554px] w-[568px] object-contain transition-opacity duration-500 ${
-                isDesktopLoaded ? "opacity-100" : "opacity-0"
-              }`}
-              onLoad={() => setDesktopLoaded(true)}
-            />
-          </div>
-
-          {/* Mobile Image */}
-          <div className="block md:hidden relative">
-            {!isMobileLoaded && (
-              <div className="h-[320px] w-[330px] bg-gray-200 animate-pulse rounded-lg" />
-            )}
-            <Image
-              loading="lazy"
-              unoptimized
-              width={2000}
-              height={2000}
-              src="/images/about-mobile.webp"
-              alt="Junaid Tariq - Mobile Developer, working on a smartphone UI"
-              className={`h-[320px] w-[330px] object-contain transition-opacity duration-500 ${
-                isMobileLoaded ? "opacity-100" : "opacity-0"
-              }`}
-              onLoad={() => setMobileLoaded(true)}
-            />
-          </div>
-        </motion.div>
+        <Reveal variant="scale-in" delay={0.1} className="w-full max-w-[520px]">
+          <GlassCard className="p-4 sm:p-6">
+            <div className="relative aspect-[568/554] w-full max-h-[440px] mx-auto">
+              <Image
+                fill
+                sizes="(max-width: 768px) 90vw, 500px"
+                src="/images/about-desktop.webp"
+                alt="Junaid Tariq — Full Stack Engineer working on code and interfaces"
+                className="object-contain drop-shadow-xl"
+              />
+            </div>
+          </GlassCard>
+        </Reveal>
       </div>
-      <div className="flex flex-col lg:flex-row items-center justify-center px-4 lg:px-0 w-full">
-        <motion.div
-          className="lg:w-[580px]  w-full  flex flex-col justify-center gap-8 items-start border border-gray-200 rounded-md p-4 md:p-6 lg:p-8 "
-          initial={{ opacity: 0, x: -50 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          role="region"
-          aria-labelledby={`years of experience`}
-        >
-          <div className="flex items-center gap-4">
-            <div className="p-4 rounded-full bg-[#EF6C57]" aria-hidden="true">
-              <Calendar className="text-white h-8 w-8" />
-            </div>
-            <div>
-              <h2
-                id={`years of experiene`}
-                className="text-4xl font-bold text-[var(--text-secondary)]"
+
+      {/* Stats Glass Cards */}
+      <div className="px-4 sm:px-6 lg:px-0 grid grid-cols-1 md:grid-cols-2 gap-6 w-full lg:w-[85%] max-w-7xl mx-auto">
+        {stats.map((stat, index) => {
+          const Icon = stat.icon;
+          return (
+            <Reveal
+              key={stat.id}
+              variant="fade-up"
+              delay={index * 0.1}
+              className="h-full"
+            >
+              <GlassCard
+                className="p-6 sm:p-8 h-full"
+                role="region"
+                aria-labelledby={stat.id}
               >
-                <AnimatedCounter targetValue={2} />+
-              </h2>
-              <span className="text-base font-normal uppercase leading-8 text-[var(--text-primary)]">
-                Years of experience
-              </span>
-            </div>
-          </div>
-        </motion.div>
-        <motion.div
-          className="lg:w-[580px] w-full  flex flex-col justify-center gap-8 items-start border border-gray-200 rounded-md p-4 md:p-6 lg:p-8 "
-          initial={{ opacity: 0, x: 50 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          role="region"
-          aria-labelledby={`projects done`}
-        >
-          <div className="flex items-center gap-4">
-            <div className="p-4 rounded-full bg-[#EF6C57]" aria-hidden="true">
-              <ShoppingBag className="text-white h-8 w-8" />
-            </div>
-            <div>
-              <h2
-                id={`projects done`}
-                className="text-4xl font-bold text-[var(--text-secondary)]"
-              >
-                <AnimatedCounter targetValue={10} />+
-              </h2>
-              <span className="text-base font-normal uppercase leading-8 text-[var(--text-primary)]">
-                Projects done
-              </span>
-            </div>
-          </div>
-        </motion.div>
+                <div className="flex items-center gap-5">
+                  <div
+                    className="p-4 rounded-2xl text-white shrink-0 shadow-lg"
+                    style={{
+                      background:
+                        "linear-gradient(135deg, var(--accent), var(--accent-2))",
+                    }}
+                    aria-hidden="true"
+                  >
+                    <Icon className="h-7 w-7" />
+                  </div>
+                  <div>
+                    <h3
+                      id={stat.id}
+                      className="text-4xl sm:text-5xl font-extrabold text-[var(--text-heading)] tracking-tight"
+                    >
+                      <AnimatedCounter targetValue={stat.value} />
+                      <span className="text-gradient">{stat.suffix}</span>
+                    </h3>
+                    <p className="text-sm font-semibold uppercase tracking-wider text-[var(--accent)] mt-1">
+                      {stat.label}
+                    </p>
+                    <p className="text-xs sm:text-sm text-[var(--text-muted)] mt-1">
+                      {stat.description}
+                    </p>
+                  </div>
+                </div>
+              </GlassCard>
+            </Reveal>
+          );
+        })}
       </div>
     </section>
   );

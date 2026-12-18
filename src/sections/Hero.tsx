@@ -1,107 +1,230 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
-import { useState } from "react";
-// import Link from "next/link";
+import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { ArrowDown, ArrowUpRight, Code2, Cpu, Sparkles } from "lucide-react";
+import { MagneticButton } from "@/components/ui/MotionPrimitives";
+
+const roles = [
+  "Full Stack Developer",
+  "AI & IoT Engineer",
+  "UI/UX Architect",
+  "Cloud & API Builder",
+];
 
 const Hero = () => {
-  const [isDesktopLoaded, setDesktopLoaded] = useState(false);
-  const [isMobileLoaded, setMobileLoaded] = useState(false);
+  const [roleIndex, setRoleIndex] = useState(0);
 
-    const portfolio = ()=>{
-      document.getElementById("portfolio") 
-      ?.scrollIntoView({ behavior: "smooth" }); }
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setRoleIndex((prev) => (prev + 1) % roles.length);
+    }, 3200);
+    return () => window.clearInterval(timer);
+  }, []);
 
+  const scrollTo = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  };
 
   return (
     <section
       id="hero"
-      className="sm:min-h-screen min-h-[80vh] py-4 lg:py-0 flex justify-center items-center bg-[var(--bg-primary)] sm:w-full z-0"
+      className="relative min-h-screen pt-28 pb-16 lg:pt-24 lg:pb-12 flex flex-col justify-center items-center w-full"
       aria-labelledby="hero-heading"
     >
-      <div className="px-4 md:px-0 flex flex-col-reverse lg:flex-row items-center justify-center sm:justify-between w-full sm:w-full md:w-4/5 lg:w-4/5 mx-auto">
+      <div className="px-4 sm:px-6 lg:px-0 flex flex-col-reverse lg:flex-row items-center justify-between gap-12 lg:gap-8 w-full lg:w-[85%] max-w-7xl mx-auto">
         {/* Text Content */}
-        <motion.div
-          initial={{ opacity: 0, y: 100 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="flex flex-col gap-6"
-          aria-live="polite"
-        >
-          <span className="text-base font-normal uppercase leading-8 text-[var(--text-primary)]">
-            Junaid Tariq
-          </span>
-
-          <h1
-            id="hero-heading"
-            className="lg:text-7xl text-4xl sm:text-5xl md:text-6xl font-extrabold text-white leading-14 sm:leading-16 md:leading-16 lg:leading-20 tracking-tighter max-w-md"
+        <div className="flex flex-col items-center lg:items-start text-center lg:text-left gap-6 max-w-xl">
+          {/* Status glass pill */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className="glass-pill inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full"
           >
-            Full Stack Developer
-          </h1>
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400" />
+            </span>
+            <span className="text-xs font-medium tracking-wide text-[var(--text-body)]">
+              Available for freelance &amp; full-time roles
+            </span>
+          </motion.div>
 
-          <p className="text-base font-normal leading-8 text-white mx-w-md">
-            I create seamless, scalable, and user-centric digital experiences,
-            from interactive frontends to efficient backend architectures.
-          </p>
-
-          <motion.button
-            onClick={portfolio}
-            initial={{ scale: 1 }}
-            whileHover={{ scale: 1.1 }}
-            transition={{ duration: 0.5, ease: "easeInOut" }}
-            className="w-[154px] h-[48px] bg-[var(--text-primary)] text-sm text-white font-black rounded-md"
-            aria-label="See my portfolio work"
+          {/* Main Headline */}
+          <motion.div
+            initial={{ opacity: 0, y: 24, filter: "blur(8px)" }}
+            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            className="space-y-3"
+          >
+            <p className="text-sm sm:text-base font-semibold uppercase tracking-[0.22em] text-[var(--accent)]">
+              Junaid Tariq
+            </p>
+            <h1
+              id="hero-heading"
+              className="text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-extrabold tracking-tight leading-[1.08] text-[var(--text-heading)]"
             >
-            See My Work
-          </motion.button>
+              Building{" "}
+              <span className="text-gradient">Digital Products</span> That
+              Stand Out
+            </h1>
+          </motion.div>
 
-        </motion.div>
+          {/* Animated Role Cycle */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.18 }}
+            className="h-9 flex items-center gap-2 text-lg sm:text-xl font-semibold text-[var(--text-body)]"
+            aria-live="polite"
+          >
+            <Sparkles className="w-5 h-5 text-[var(--accent-2)] shrink-0" />
+            <div className="relative overflow-hidden h-8 min-w-[230px] text-center lg:text-left">
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={roles[roleIndex]}
+                  initial={{ y: 22, opacity: 0, filter: "blur(4px)" }}
+                  animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
+                  exit={{ y: -22, opacity: 0, filter: "blur(4px)" }}
+                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                  className="block whitespace-nowrap text-[var(--text-heading)]"
+                >
+                  {roles[roleIndex]}
+                </motion.span>
+              </AnimatePresence>
+            </div>
+          </motion.div>
 
-        {/* Image Section */}
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.25 }}
+            className="text-sm sm:text-base leading-7 text-[var(--text-body)] max-w-md"
+          >
+            I create seamless, scalable, and user-centric digital experiences,
+            from interactive frontends to intelligent AI-powered backend
+            architectures.
+          </motion.p>
+
+          {/* CTA Buttons */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.34 }}
+            className="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2"
+          >
+            <MagneticButton
+              onClick={() => scrollTo("portfolio")}
+              ariaLabel="See my portfolio work"
+              className="btn-gradient h-12 px-7 rounded-full text-sm font-bold inline-flex items-center gap-2"
+            >
+              <span>See My Work</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </MagneticButton>
+
+            <motion.button
+              type="button"
+              onClick={() => scrollTo("contact")}
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
+              className="btn-glass h-12 px-7 rounded-full text-sm font-semibold"
+            >
+              Let&apos;s Talk
+            </motion.button>
+          </motion.div>
+        </div>
+
+        {/* Visual / Illustration with Layered Glass Frame */}
         <motion.div
-          initial={{ opacity: 0, y: 100 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="w-full flex justify-center items-center"
+          initial={{ opacity: 0, scale: 0.92, y: 24 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ duration: 0.75, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+          className="relative w-full max-w-[540px] flex justify-center items-center"
         >
-          {/* Desktop Image */}
-          <div className="hidden md:block relative">
-            {!isDesktopLoaded && (
-              <div className="h-[554px] w-[568px] bg-gray-200 animate-pulse rounded-lg" />
-            )}
-            <Image
-              loading="lazy"
-              width={2000}
-              height={2000}
-              src="/images/hero-desktop.webp"
-              alt="Junaid Tariq - Full Stack Developer, standing with laptop and code snippets in the background"
-              className={`h-[554px] w-[568px] object-contain transition-opacity duration-500 ${
-                isDesktopLoaded ? "opacity-100" : "opacity-0"
-              }`}
-              onLoad={() => setDesktopLoaded(true)}
-            />
-          </div>
+          {/* Glow ring behind illustration */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-8 rounded-full blur-3xl opacity-35"
+            style={{
+              background:
+                "conic-gradient(from 120deg, var(--accent), var(--accent-2), var(--accent-3), var(--accent))",
+            }}
+          />
 
-          {/* Mobile Image */}
-          <div className="block md:hidden relative">
-            {!isMobileLoaded && (
-              <div className="h-[320px] w-[330px] bg-gray-200 animate-pulse rounded-lg" />
-            )}
-            <Image
-              loading="lazy"
-              width={2000}
-              height={2000}
-              src="/images/hero-mobile.webp"
-              alt="Junaid Tariq - Mobile Developer, working on a smartphone UI"
-              className={`h-[320px] w-[330px] object-contain transition-opacity duration-500 ${
-                isMobileLoaded ? "opacity-100" : "opacity-0"
-              }`}
-              onLoad={() => setMobileLoaded(true)}
-            />
+          <div className="glass-panel relative rounded-[2rem] p-4 sm:p-6 w-full">
+            <div className="relative aspect-[568/554] w-full max-h-[460px] mx-auto">
+              <Image
+                priority
+                fill
+                sizes="(max-width: 768px) 90vw, 520px"
+                src="/images/hero-desktop.webp"
+                alt="Junaid Tariq — Full Stack Developer illustration"
+                className="object-contain drop-shadow-2xl"
+              />
+            </div>
+
+            {/* Floating Glass Badge 1 */}
+            <div className="animate-float-bob glass-panel-strong hidden sm:flex items-center gap-2.5 px-4 py-2.5 rounded-2xl absolute -left-6 top-12">
+              <span
+                className="p-2 rounded-xl text-white"
+                style={{
+                  background:
+                    "linear-gradient(135deg, var(--accent), var(--accent-2))",
+                }}
+              >
+                <Code2 className="w-4 h-4" />
+              </span>
+              <div className="leading-tight">
+                <p className="text-xs font-bold text-[var(--text-heading)]">
+                  Full Stack
+                </p>
+                <p className="text-[11px] text-[var(--text-muted)]">
+                  Next.js • Node • Python
+                </p>
+              </div>
+            </div>
+
+            {/* Floating Glass Badge 2 */}
+            <div className="animate-float-bob-delayed glass-panel-strong hidden sm:flex items-center gap-2.5 px-4 py-2.5 rounded-2xl absolute -right-5 bottom-12">
+              <span
+                className="p-2 rounded-xl text-white"
+                style={{
+                  background:
+                    "linear-gradient(135deg, var(--accent-2), var(--accent-3))",
+                }}
+              >
+                <Cpu className="w-4 h-4" />
+              </span>
+              <div className="leading-tight">
+                <p className="text-xs font-bold text-[var(--text-heading)]">
+                  AI &amp; IoT
+                </p>
+                <p className="text-[11px] text-[var(--text-muted)]">
+                  Autonomous Agents
+                </p>
+              </div>
+            </div>
           </div>
         </motion.div>
       </div>
+
+      {/* Scroll Down Indicator */}
+      <motion.button
+        type="button"
+        onClick={() => scrollTo("about")}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1, y: [0, 8, 0] }}
+        transition={{
+          opacity: { delay: 0.7, duration: 0.5 },
+          y: { duration: 2.2, repeat: Infinity, ease: "easeInOut" },
+        }}
+        aria-label="Scroll to About section"
+        className="mt-10 lg:mt-6 glass-pill h-10 w-10 rounded-full flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-heading)] hover:border-[var(--border-glass-hover)] transition-colors"
+      >
+        <ArrowDown className="w-4 h-4" />
+      </motion.button>
     </section>
   );
 };

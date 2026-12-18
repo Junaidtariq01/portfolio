@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
+import Link from "next/link";
+import { Reveal } from "@/components/ui/MotionPrimitives";
 
 const currentYear = new Date().getFullYear();
 
@@ -9,149 +10,106 @@ const footerLinks = [
   {
     title: "Navigation",
     links: [
-      { name: "Home", href: "#hero" },
-      { name: "Services", href: "#services" },
-      { name: "Portfolio", href: "#portfolio" },
-      { name: "About", href: "#about" },
+      { name: "Home", href: "/#hero" },
+      { name: "About", href: "/#about" },
+      { name: "Services", href: "/#services" },
+      { name: "Portfolio", href: "/#portfolio" },
     ],
   },
   {
     title: "Services",
     links: [
-      { name: "Web Development", href: "#services" },
-      { name: "IoT and AI Integration", href: "#services" },
-      { name: "UI/UX Design", href: "#services" },
-      { name: "Consulting", href: "#services" },
+      { name: "Web Development", href: "/#services" },
+      { name: "IoT & AI Integration", href: "/#services" },
+      { name: "UI/UX Design", href: "/#services" },
+      { name: "Consulting", href: "/#services" },
     ],
-  }
-  // {
-  //   title: "Connect",
-  //   links: [
-  //     { name: "LinkedIn", href: "https://linkedin.com/in/JunaidTariq01" },
-  //     { name: "GitHub", href: "https://github.com/JunaidTariq01" },
-  //     { name: "Instagram", href: "https://instagram.com/" },
-  //     { name: "YouTube", href: "https://youtube.com/@theupcomingai" },
-  //   ],
-  // },
+  },
+  {
+    title: "Legal",
+    links: [
+      { name: "Privacy Policy", href: "/privacy" },
+      { name: "Terms of Service", href: "/terms" },
+      { name: "Contact", href: "/#contact" },
+    ],
+  },
 ];
 
 const Footer = () => {
   return (
-    <footer className="bg-[var(--bg-secondary)] text-[var(--text-secondary)] py-16 border-t border-gray-200">
-      <div className="px-4 md:px-0 w-full sm:w-full md:w-4/5 lg:w-4/5 mx-auto">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-12">
-            {/* Brand Section */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="space-y-6 md:col-span-1"
-          >
-            <div className="flex items-center space-x-2">
-              <span className="text-xl font-bold text-[var(--text-secondary)]">
-                Junaid Tariq
-              </span>
-            </div>
-            <p className="text-[var(--text-secondary)] opacity-65 text-sm leading-relaxed">
-              Creating seamless, scalable, and user-centric digital experiences,
-              from interactive frontends to efficient backend architectures.
-            </p>
-          </motion.div>
+    <footer className="relative pt-16 pb-10 px-4 sm:px-6 lg:px-0">
+      <div className="w-full lg:w-[85%] max-w-7xl mx-auto">
+        <div className="glass-panel rounded-[2rem] p-8 sm:p-12">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+            {/* Brand */}
+            <Reveal variant="fade-up" className="space-y-4">
+              <Link
+                href="/#hero"
+                className="text-2xl font-extrabold tracking-tight text-[var(--text-heading)] inline-block"
+              >
+                Junaid <span className="text-gradient">Tariq</span>
+              </Link>
+              <p className="text-sm leading-6 text-[var(--text-muted)] max-w-xs">
+                Creating seamless, scalable, and user-centric digital
+                experiences, from interactive frontends to intelligent backend
+                architectures.
+              </p>
+            </Reveal>
 
-          {/* Links Sections */}
-          {/* {footerLinks.map((section, index) => (
-            <motion.div
-              key={section.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="space-y-6  "
-            >
-             <div className="space-y-4 "> 
+            {/* Navigation Groups */}
+            {footerLinks.map((section, index) => (
+              <Reveal
+                key={section.title}
+                variant="fade-up"
+                delay={(index + 1) * 0.08}
+                className="space-y-4"
+              >
+                <h3 className="text-sm font-bold uppercase tracking-wider text-[var(--accent)]">
+                  {section.title}
+                </h3>
+                <ul className="space-y-2.5">
+                  {section.links.map((link) => (
+                    <li key={link.name}>
+                      <Link
+                        href={link.href}
+                        className="text-sm text-[var(--text-body)] hover:text-[var(--accent)] transition-colors duration-200"
+                      >
+                        {link.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            ))}
+          </div>
 
-              <h3 className="text-lg font-semibold text-[var(--text-primary)]">
-                {section.title}
-              </h3>
-              <ul className="space-y-4">
-                {section.links.map((link) => (
-                  <li key={link.name}>
-                    <a
-                      target="_blank"
-                      href={link.href}
-                      className="text-[var(--text-secondary)] opacity-65 hover:opacity-100 transition-colors duration-300"
-                    >
-                      {link.name}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-              {/* </div> 
-            
-            </motion.div>
-
-          ))} 
-          
-          */}
-
-        {footerLinks.map((section, index) => (
-          <motion.div
-            key={section.title}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: index * 0.1 }}
-            className={`space-y-4 ${
-              index === 0 ? "grid-cols-1" : ""
-            }`}
-          >
-          
-            <h3 className="text-lg font-semibold text-[var(--text-primary)]">
-              {section.title}
-            </h3>
-            
-            <ul className="space-y-3">
-              {section.links.map((link) => (
-                <li key={link.name}>
-                  <a
-                    target="_blank"
-                    href={link.href}
-                    className="text-[var(--text-secondary)] opacity-65 hover:opacity-100 transition-colors duration-300"
-                    >
-                    {link.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-        ))}
-        </div>
-
-        {/* Bottom Bar */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-          className="mt-16 pt-8 border-t border-gray-200"
-        >
-          <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-            <p className="text-[var(--text-secondary)] opacity-65 text-sm">
+          {/* Bottom Bar */}
+          <div className="mt-12 pt-6 border-t border-[var(--border-glass)] flex flex-col sm:flex-row justify-between items-center gap-4">
+            <p className="text-xs text-[var(--text-muted)]">
               © {currentYear} Junaid Tariq. All rights reserved.
             </p>
-            <div className="flex space-x-6">
-              <a
-                href="#"
-                className="text-[var(--text-secondary)] opacity-65 hover:opacity-100 transition-colors duration-300"
+            <div className="flex flex-wrap items-center justify-center gap-6 text-xs">
+              <Link
+                href="/privacy"
+                className="text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors"
               >
                 Privacy Policy
-              </a>
-              <a
-                href="#"
-                className="text-[var(--text-secondary)] opacity-65 hover:opacity-100 transition-colors duration-300"
+              </Link>
+              <Link
+                href="/terms"
+                className="text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors"
               >
                 Terms of Service
-              </a>
+              </Link>
+              <Link
+                href="/#hero"
+                className="text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors"
+              >
+                Back to top ↑
+              </Link>
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </footer>
   );

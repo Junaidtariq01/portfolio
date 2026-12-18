@@ -2,101 +2,135 @@
 
 import { motion } from "framer-motion";
 import { education } from "@/static/education";
-import type { Education } from "@/static/education";
-import { GraduationCap } from "lucide-react";
+import type { Education as EducationItem } from "@/static/education";
+import { Award, Calendar, GraduationCap, MapPin } from "lucide-react";
+import { GlassCard, Reveal } from "@/components/ui/MotionPrimitives";
 
 const Education = () => {
   return (
     <section
       id="education"
-      className="min-h-screen py-4 lg:py-8 flex justify-center items-center bg-[var(--bg-primary)] w-full z-0"
+      className="section-wash relative py-20 lg:py-28 flex justify-center items-center w-full"
       aria-labelledby="education-heading"
     >
-      <div className="px-4 md:px-0 flex flex-col lg:flex-row items-center justify-center sm:justify-between w-full sm:w-full md:w-4/5 lg:w-4/5 mx-auto">
+      <div className="px-4 sm:px-6 lg:px-0 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-12 w-full lg:w-[85%] max-w-7xl mx-auto">
         {/* Text Content */}
-        <motion.div
-          initial={{ opacity: 0, y: 100 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="flex flex-col gap-6"
-        >
-          <span className="text-base font-normal uppercase leading-8 text-[var(--text-primary)]">
+        <Reveal variant="fade-right" className="flex flex-col gap-5 max-w-md">
+          <span className="glass-pill w-fit px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent)]">
             Education
           </span>
 
-          <h1
+          <h2
             id="education-heading"
-            className="lg:text-7xl text-4xl sm:text-5xl md:text-6xl font-extrabold text-white leading-14 sm:leading-16 md:leading-16 lg:leading-20 tracking-tighter max-w-md"
+            className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[var(--text-heading)] leading-tight tracking-tight"
           >
-            My Journey
-          </h1>
+            My Learning <span className="text-gradient">Journey</span>
+          </h2>
 
-          <p className="text-base font-normal leading-8 text-white mx-w-md">
-            My educational background and continuous learning journey in
-            technology and development.
+          <p className="text-sm sm:text-base leading-7 text-[var(--text-body)]">
+            My academic foundation and continuous exploration across software
+            engineering, AI systems, and IoT architecture.
           </p>
-        </motion.div>
+        </Reveal>
 
         {/* Timeline Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 100 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="w-full lg:w-[580px] relative mt-8 lg:mt-0"
-        >
-          {/* Timeline line */}
-          <div className="absolute left-[2.25rem] top-0 bottom-0 w-0.5 bg-white/10" />
+        <div className="w-full lg:max-w-2xl relative">
+          {/* Animated Vertical Timeline Line */}
+          <motion.div
+            initial={{ scaleY: 0 }}
+            whileInView={{ scaleY: 1 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+            style={{
+              background:
+                "linear-gradient(180deg, var(--accent) 0%, var(--accent-2) 100%)",
+            }}
+            className="absolute left-4 top-2 bottom-2 w-0.5 origin-top opacity-70"
+            aria-hidden="true"
+          />
 
           <div className="space-y-6">
-            {education.map((edu: Education, index: number) => (
-              <motion.div
+            {education.map((edu: EducationItem, index: number) => (
+              <Reveal
                 key={edu.degree}
-                initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="relative"
+                variant="fade-left"
+                delay={index * 0.12}
+                className="relative pl-12"
               >
-                {/* Timeline dot */}
-                <div className="absolute left-[2.25rem] top-6 w-3 h-3 rounded-full bg-[var(--text-primary)] transform -translate-x-1/2" />
+                {/* Pulsing Timeline Dot */}
+                <span
+                  aria-hidden="true"
+                  className="absolute left-4 top-8 -translate-x-1/2 flex h-4 w-4 items-center justify-center"
+                >
+                  <span
+                    className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-60"
+                    style={{ backgroundColor: "var(--accent)" }}
+                  />
+                  <span
+                    className="relative inline-flex rounded-full h-3 w-3 ring-4 ring-[var(--bg-primary)]"
+                    style={{ backgroundColor: "var(--accent)" }}
+                  />
+                </span>
 
-                <div className="bg-white/5 backdrop-blur-sm rounded-xl p-6 border border-white/10 hover:border-white/20 transition-all duration-300 ml-12">
-                  <div className="flex items-start gap-4">
-                    <div className="p-4 rounded-full bg-[var(--text-primary)]">
-                      <GraduationCap className="w-8 h-8 text-white" />
+                <GlassCard className="p-6 sm:p-8">
+                  <div className="flex flex-col sm:flex-row items-start gap-5">
+                    <div
+                      className="p-3.5 rounded-2xl text-white shrink-0 shadow-lg"
+                      style={{
+                        background:
+                          "linear-gradient(135deg, var(--accent), var(--accent-2))",
+                      }}
+                    >
+                      <GraduationCap className="w-7 h-7" />
                     </div>
-                    <div className="flex-1">
-                      <h3 className="text-xl font-semibold text-white mb-2">
-                        {edu.degree}
-                      </h3>
-                      <h4 className="text-[var(--text-primary)] font-medium mb-2">
-                        {edu.institution}
-                      </h4>
-                      <div className="flex items-center gap-2 text-sm text-white/65 mb-3">
-                        <span>{edu.location}</span>
-                        <span>•</span>
-                        <span>{edu.year}</span>
+
+                    <div className="flex-1 space-y-3">
+                      <div>
+                        <h3 className="text-lg sm:text-xl font-bold text-[var(--text-heading)]">
+                          {edu.degree}
+                        </h3>
+                        <p className="text-sm font-semibold text-[var(--accent)] mt-1">
+                          {edu.institution}
+                        </p>
                       </div>
-                      <p className="text-sm text-white/65 mb-3">
-                        {edu.description}
-                      </p>
+
+                      <div className="flex flex-wrap items-center gap-3 text-xs text-[var(--text-muted)]">
+                        <span className="glass-pill px-3 py-1 rounded-full inline-flex items-center gap-1.5">
+                          <MapPin className="w-3.5 h-3.5 text-[var(--accent-2)]" />
+                          {edu.location}
+                        </span>
+                        <span className="glass-pill px-3 py-1 rounded-full inline-flex items-center gap-1.5">
+                          <Calendar className="w-3.5 h-3.5 text-[var(--accent)]" />
+                          {edu.year}
+                        </span>
+                      </div>
+
+                      {edu.description && (
+                        <p className="text-sm leading-6 text-[var(--text-body)]">
+                          {edu.description}
+                        </p>
+                      )}
+
                       {edu.achievements && edu.achievements.length > 0 && (
-                        <ul className="list-disc list-inside space-y-1">
-                          {edu.achievements.map(
-                            (achievement: string, idx: number) => (
-                              <li key={idx} className="text-sm text-white/65">
-                                {achievement}
-                              </li>
-                            )
-                          )}
+                        <ul className="space-y-2 pt-2">
+                          {edu.achievements.map((achievement) => (
+                            <li
+                              key={achievement}
+                              className="flex items-start gap-2.5 text-sm text-[var(--text-body)]"
+                            >
+                              <Award className="w-4 h-4 text-[var(--accent-2)] shrink-0 mt-0.5" />
+                              <span>{achievement}</span>
+                            </li>
+                          ))}
                         </ul>
                       )}
                     </div>
                   </div>
-                </div>
-              </motion.div>
+                </GlassCard>
+              </Reveal>
             ))}
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

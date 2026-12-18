@@ -1,35 +1,429 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
 @import "tailwindcss";
 
-
 :root {
-  --bg-primary: #28293e;
-  --text-primary: #9c27e4;
-  --text-secondary: #391400;
+  --bg-primary: #0b0d17;
+  --bg-secondary: #121526;
+  --accent: #a855f7;
+  --accent-2: #22d3ee;
+  --accent-3: #ec4899;
+  --accent-rgb: 168, 85, 247;
+  --accent-2-rgb: 34, 211, 238;
+  --accent-3-rgb: 236, 72, 153;
+
+  --text-primary: var(--accent);
+  --text-secondary: #f8fafc;
+  --text-heading: #ffffff;
+  --text-body: rgba(226, 232, 240, 0.8);
+  --text-muted: rgba(148, 163, 184, 0.85);
+
+  --glass-blur: 16px;
+  --glass-blur-strong: 26px;
+  --surface-glass: rgba(255, 255, 255, 0.045);
+  --surface-glass-strong: rgba(15, 20, 36, 0.72);
+  --border-glass: rgba(255, 255, 255, 0.12);
+  --border-glass-hover: rgba(168, 85, 247, 0.45);
+  --shadow-glass: 0 20px 50px -15px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --glass-highlight: rgba(255, 255, 255, 0.08);
+  --grid-line: rgba(255, 255, 255, 0.035);
 }
 
-html,body {
-        /* overflow: hidden; */
-          /* overflow-x: clip; */
-  overflow-x: hidden;
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
   overscroll-behavior-x: none;
   width: 100%;
-  background-color: #fdf0e9;
+  background-color: var(--bg-primary);
+  color: var(--text-secondary);
 }
 
-
-*{
-    /* max-width: 100%; */
-    font-family: "Outfit", sans-serif;
+body {
+  overflow-x: clip;
+  overscroll-behavior-x: none;
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+  color: var(--text-secondary);
+  font-family: var(--font-local), ui-sans-serif, system-ui, -apple-system,
+    sans-serif;
+  transition: background-color 0.4s ease, color 0.3s ease;
+  -webkit-font-smoothing: antialiased;
 }
 
+@layer base {
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
 
-@layer base{
-    button {
-        cursor: pointer;
-    }
+  ::selection {
+    background-color: rgba(var(--accent-rgb), 0.35);
+    color: var(--text-heading);
+  }
 }
 
-:root {
-    --animate-spin: spin 60s linear infinite;
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(var(--accent-rgb), 0.4);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(var(--accent-rgb), 0.7);
+}
+
+/* Subtle architectural grid background */
+.bg-grid-pattern {
+  background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(
+    ellipse 85% 75% at 50% 25%,
+    #000 30%,
+    transparent 100%
+  );
+}
+
+/* Ambient drifting aurora orbs (GPU-composited transform only) */
+.ambient-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  will-change: transform;
+  opacity: 0.32;
+  transition: background 0.6s ease, opacity 0.4s ease;
+}
+
+html[data-mode="light"] .ambient-orb {
+  opacity: 0.42;
+  filter: blur(100px);
+}
+
+.ambient-orb-1 {
+  width: min(58vw, 680px);
+  height: min(58vw, 680px);
+  top: -12%;
+  left: -10%;
+  background: radial-gradient(
+    circle,
+    rgba(var(--accent-rgb), 0.55) 0%,
+    transparent 70%
+  );
+  animation: orbFloat1 22s ease-in-out infinite alternate;
+}
+
+.ambient-orb-2 {
+  width: min(52vw, 600px);
+  height: min(52vw, 600px);
+  top: 28%;
+  right: -12%;
+  background: radial-gradient(
+    circle,
+    rgba(var(--accent-2-rgb), 0.45) 0%,
+    transparent 70%
+  );
+  animation: orbFloat2 26s ease-in-out infinite alternate;
+}
+
+.ambient-orb-3 {
+  width: min(48vw, 560px);
+  height: min(48vw, 560px);
+  bottom: -10%;
+  left: 22%;
+  background: radial-gradient(
+    circle,
+    rgba(var(--accent-3-rgb), 0.38) 0%,
+    transparent 70%
+  );
+  animation: orbFloat3 30s ease-in-out infinite alternate;
+}
+
+@keyframes orbFloat1 {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(12%, 10%, 0) scale(1.12);
+  }
+}
+
+@keyframes orbFloat2 {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1.05);
+  }
+  100% {
+    transform: translate3d(-14%, -8%, 0) scale(0.95);
+  }
+}
+
+@keyframes orbFloat3 {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(10%, -12%, 0) scale(1.1);
+  }
+}
+
+/* Layered Glassmorphism Utilities */
+.glass-panel {
+  background: var(--surface-glass);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.4);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.4);
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-glass);
+}
+
+.glass-panel-strong {
+  background: var(--surface-glass-strong);
+  backdrop-filter: blur(var(--glass-blur-strong)) saturate(1.6);
+  -webkit-backdrop-filter: blur(var(--glass-blur-strong)) saturate(1.6);
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-glass);
+}
+
+.glass-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface-glass);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.4);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.4);
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-glass);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.glass-card:hover {
+  border-color: var(--border-glass-hover);
+  box-shadow: 0 24px 55px -16px rgba(var(--accent-rgb), 0.25),
+    inset 0 1px 0 var(--glass-highlight);
+}
+
+.glass-card-spotlight {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(var(--accent-rgb), 0.16),
+    rgba(var(--accent-2-rgb), 0.08) 40%,
+    transparent 70%
+  );
+}
+
+.glass-card:hover .glass-card-spotlight {
+  opacity: 1;
+}
+
+.glass-pill {
+  background: var(--surface-glass);
+  backdrop-filter: blur(12px) saturate(1.3);
+  -webkit-backdrop-filter: blur(12px) saturate(1.3);
+  border: 1px solid var(--border-glass);
+}
+
+.glass-input {
+  background: var(--surface-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-glass);
+  color: var(--text-heading);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.glass-input::placeholder {
+  color: var(--text-muted);
+}
+
+.glass-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.2);
+}
+
+/* Gradient accents & luminous buttons */
+.text-gradient {
+  background: linear-gradient(
+    135deg,
+    var(--accent) 0%,
+    var(--accent-2) 60%,
+    var(--accent-3) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.btn-gradient {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+  color: #ffffff;
+  box-shadow: 0 10px 28px -8px rgba(var(--accent-rgb), 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.btn-gradient::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.32) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.65s ease;
+  pointer-events: none;
+}
+
+.btn-gradient:hover::after {
+  transform: translateX(120%);
+}
+
+.btn-gradient:hover {
+  box-shadow: 0 16px 34px -10px rgba(var(--accent-rgb), 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  filter: brightness(1.06);
+}
+
+.btn-glass {
+  background: var(--surface-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-glass);
+  color: var(--text-heading);
+  transition: border-color 0.25s ease, background-color 0.25s ease,
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-glass:hover {
+  border-color: var(--border-glass-hover);
+  background: rgba(var(--accent-rgb), 0.12);
+}
+
+/* Soft tinted section wash so alternating bands stay cohesive */
+.section-wash {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(var(--accent-rgb), 0.035) 50%,
+    transparent 100%
+  );
+}
+
+/* Scoped slow logo spin (replaces global --animate-spin override) */
+.animate-spin-slow {
+  animation: spin 45s linear infinite;
+}
+
+/* GPU-composited animations for Skills night sky & road */
+@keyframes starTwinkle {
+  0%,
+  100% {
+    opacity: var(--star-opacity, 0.7);
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.65);
+  }
+}
+
+.star-twinkle {
+  animation: starTwinkle var(--star-dur, 3.2s) ease-in-out
+    var(--star-delay, 0s) infinite;
+}
+
+@keyframes cloudDrift {
+  0% {
+    transform: translate3d(-25vw, 0, 0);
+  }
+  100% {
+    transform: translate3d(125vw, 0, 0);
+  }
+}
+
+.cloud-drift {
+  animation: cloudDrift var(--cloud-dur, 80s) linear var(--cloud-delay, 0s)
+    infinite;
+}
+
+@keyframes roadDashScroll {
+  0% {
+    transform: translate3d(-168px, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.road-dash-scroll {
+  animation: roadDashScroll 1.5s linear infinite;
+  will-change: transform;
+}
+
+/* Gentle floating bob for hero badges */
+@keyframes floatBob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+.animate-float-bob {
+  animation: floatBob 4.6s ease-in-out infinite;
+}
+
+.animate-float-bob-delayed {
+  animation: floatBob 5.4s ease-in-out 1.4s infinite;
+}
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  .ambient-orb,
+  .animate-spin-slow,
+  .star-twinkle,
+  .cloud-drift,
+  .road-dash-scroll,
+  .animate-float-bob,
+  .animate-float-bob-delayed {
+    animation: none !important;
+  }
+}
+
+/* Custom cursor active on fine pointer devices only (keep native cursor in inputs) */
+@media (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor a,
+  html.has-custom-cursor button,
+  html.has-custom-cursor [role="button"] {
+    cursor: none !important;
+  }
+
+  html.has-custom-cursor input,
+  html.has-custom-cursor textarea,
+  html.has-custom-cursor select {
+    cursor: text !important;
+  }
 }

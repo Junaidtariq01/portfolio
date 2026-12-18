@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { Code2, Smartphone, Layers } from "lucide-react";
@@ -82,7 +84,7 @@ const PricingSection = () => {
           <h2 className="text-4xl font-bold mb-4 text-[var(--text-secondary)]">
             Development Services
           </h2>
-          <p className="text-sm font-normal leading-6 opacity-65 text-[var(--text-secodary)] max-w-2xl mx-auto">
+          <p className="text-sm font-normal leading-6 opacity-65 text-[var(--text-secondary)] max-w-2xl mx-auto">
             Choose the perfect development solution for your project. All plans
             include our core features and dedicated support.
           </p>
@@ -115,18 +117,18 @@ const PricingSection = () => {
                 </div>
                 <div className="text-4xl font-bold mb-4 text-[var(--text-secondary)]">
                   {plan.price}
-                  <span className="text-sm font-normal leading-6 opacity-65 text-[var(--text-secodary)]">
+                  <span className="text-sm font-normal leading-6 opacity-65 text-[var(--text-secondary)]">
                     /project
                   </span>
                 </div>
-                <p className="text-sm font-normal leading-6 opacity-65 text-[var(--text-secodary)] mb-6">
+                <p className="text-sm font-normal leading-6 opacity-65 text-[var(--text-secondary)] mb-6">
                   {plan.description}
                 </p>
                 <ul className="space-y-4 mb-8">
                   {plan.features.map((feature) => (
                     <li
                       key={feature}
-                      className="flex items-center text-sm font-normal leading-6 opacity-65 text-[var(--text-secodary)]"
+                      className="flex items-center text-sm font-normal leading-6 opacity-65 text-[var(--text-secondary)]"
                     >
                       <svg
                         className="w-5 h-5 text-[var(--text-primary)] mr-2"
@@ -153,8 +155,8 @@ const PricingSection = () => {
                   }
                   className={`w-full py-3 px-6 rounded-lg font-semibold transition-colors ${
                     plan.popular
-                      ? "bg-[var(--text-primary)] text-white hover:bg-[#ef6d58]/90"
-                      : "bg-[var(--text-primary)] text-white hover:bg-[#ef6d58]/90"
+                      ? "bg-[var(--text-primary)] text-white hover:opacity-90"
+                      : "bg-[var(--text-primary)] text-white hover:opacity-90"
                   }`}
                 >
                   {plan.cta}

@@ -17,9 +17,11 @@ export async function POST(request: Request) {
   try {
     // Initialize Brevo client when a request is made
     const apiKey = process.env.BREVO_API_KEY;
+    const fromEmail = process.env.BREVO_FROM_EMAIL;
+    const toEmail = process.env.BREVO_TO_EMAIL;
 
-    if (!apiKey) {
-      console.error("BREVO_API_KEY is missing");
+    if (!apiKey || !fromEmail || !toEmail) {
+      console.error("Missing required Brevo environment variables");
       return NextResponse.json(
         { error: "Server email configuration is missing." },
         { status: 500 }
@@ -28,11 +30,23 @@ export async function POST(request: Request) {
 
     const brevo = new BrevoClient({ apiKey });
 
-    const { name, phone, email, message } = await request.json();
+    const body = await request.json().catch(() => null);
+    const name = typeof body?.name === "string" ? body.name.trim() : "";
+    const phone = typeof body?.phone === "string" ? body.phone.trim() : "";
+    const email = typeof body?.email === "string" ? body.email.trim() : "";
+    const message =
+      typeof body?.message === "string" ? body.message.trim() : "";
 
     if (!name || !phone || !email || !message) {
       return NextResponse.json(
         { error: "Name, phone, email, and message are required." },
+        { status: 400 }
+      );
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return NextResponse.json(
+        { error: "Please provide a valid email address." },
         { status: 400 }
       );
     }
@@ -134,12 +148,12 @@ body {
     // 1. Send the transactional email
     await brevo.transactionalEmails.sendTransacEmail({
       sender: {
-        email: process.env.BREVO_FROM_EMAIL!,
+        email: fromEmail,
         name: "Portfolio Contact",
       },
       to: [
         {
-          email: process.env.BREVO_TO_EMAIL!,
+          email: toEmail,
         },
       ],
       replyTo: {

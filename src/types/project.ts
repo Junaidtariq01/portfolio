@@ -9,4 +9,5 @@ export interface projectProps {
   year: string;
   technologies: string[];
   isListView?: boolean;
+  onSelect?: () => void;
 }

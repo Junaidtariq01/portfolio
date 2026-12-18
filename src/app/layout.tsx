@@ -2,8 +2,12 @@ import LocalFont from "next/font/local";
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import Navbar from "@/components/Navbar";
+import AmbientBackground from "@/components/AmbientBackground";
+import CustomCursor from "@/components/CustomCursor";
+import GeminiAssistant from "@/components/GeminiAssistant";
+import { ThemeProvider } from "@/context/ThemeContext";
+import { MotionProvider } from "@/components/ui/MotionPrimitives";
 import "./globals.css";
-
 
 const local = LocalFont({
   src: [
@@ -44,14 +48,15 @@ const local = LocalFont({
     },
   ],
   variable: "--font-local",
+  display: "swap",
 });
 
-
 export const metadata: Metadata = {
-  title: "Portfolio",
-  description: "Junaid Tariq's - Portfolio",
-  icons:{
-    icon: "/logo2.png ",
+  title: "Junaid Tariq — Full Stack Developer",
+  description:
+    "Junaid Tariq's portfolio showcasing full-stack web apps, AI & IoT integrations, and modern UI/UX engineering.",
+  icons: {
+    icon: "/logo2.png",
   },
 };
 
@@ -61,11 +66,23 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={local.className}>
-      <body>
-        <Navbar />
-        {children}
-        <Analytics />
+    <html
+      lang="en"
+      data-mode="dark"
+      className={`${local.variable} ${local.className}`}
+      suppressHydrationWarning
+    >
+      <body className="antialiased selection:bg-[var(--accent)]/30">
+        <ThemeProvider>
+          <MotionProvider>
+            <AmbientBackground />
+            <CustomCursor />
+            <Navbar />
+            {children}
+            <GeminiAssistant />
+            <Analytics />
+          </MotionProvider>
+        </ThemeProvider>
       </body>
     </html>
   );
