@@ -99,8 +99,13 @@ export async function getSiteContent(): Promise<Record<ContentSection, Record<st
   try {
     const { getMongoDatabase } = await import("@/lib/mongodb");
     const database = await getMongoDatabase();
-    const collection = database.collection("siteContent");
-    const settings = database.collection("settings");
+    const collection = database.collection<{
+      _id: ContentSection;
+      content?: unknown;
+      createdAt?: Date;
+      updatedAt?: Date;
+    }>("siteContent");
+    const settings = database.collection<{ _id: string }>("settings");
     const seedMarker = await settings.findOne({ _id: "siteContentSeeded" });
 
     if (!seedMarker) {
@@ -120,7 +125,7 @@ export async function getSiteContent(): Promise<Record<ContentSection, Record<st
 
     const stored = await collection.find().toArray();
     for (const row of stored) {
-      const key = row._id as ContentSection;
+      const key = row._id;
       if (content[key] && row.content && typeof row.content === "object") {
         content[key] = mergeContent(content[key], row.content as Record<string, unknown>);
       }

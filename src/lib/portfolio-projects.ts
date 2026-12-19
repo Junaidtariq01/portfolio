@@ -6,7 +6,7 @@ export async function getPortfolioProjects(): Promise<projectProps[]> {
   try {
     const database = await getMongoDatabase();
     const collection = database.collection<projectProps>("projects");
-    const settings = database.collection("settings");
+    const settings = database.collection<{ _id: string }>("settings");
     const seedState = await settings.findOne({ _id: "projectsSeeded" });
 
     if (!seedState) {
