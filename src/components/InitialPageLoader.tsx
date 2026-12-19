@@ -94,7 +94,7 @@ export default function InitialPageLoader() {
           <p className="text-sm font-semibold tracking-[0.22em] text-white">
             JUNAID TARIQ
           </p>
-          <p className="mt-2 text-xs text-white/50">Loading portfolio…</p>
+          <p className="mt-2 text-xs text-white/50">Loading…</p>
         </div>
       </div>
     </div>

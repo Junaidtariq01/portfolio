@@ -59,7 +59,14 @@ type FieldErrors = {
   message?: string;
 };
 
-type ContactContent = { email: string; phone: string; location: string; description: string; availability: string; socials: { name: string; url: string }[] };
+type ContactContent = {
+  email: string;
+  phone: string;
+  location: string;
+  description: string;
+  availability: string;
+  socials: { name: string; url: string }[];
+};
 
 const Contact = ({ content }: { content: ContactContent }) => {
   const [formData, setFormData] = useState({
@@ -68,9 +75,9 @@ const Contact = ({ content }: { content: ContactContent }) => {
     email: "",
     message: "",
   });
-  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">(
-    "idle"
-  );
+  const [status, setStatus] = useState<
+    "idle" | "sending" | "success" | "error"
+  >("idle");
   const [errorMessage, setErrorMessage] = useState("");
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
 
@@ -159,7 +166,7 @@ const Contact = ({ content }: { content: ContactContent }) => {
   };
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
@@ -178,7 +185,7 @@ const Contact = ({ content }: { content: ContactContent }) => {
   };
 
   const handleBlur = (
-    e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>
+    e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
     const { name, value } = e.currentTarget;
     setFieldErrors((prev) => ({
@@ -189,7 +196,9 @@ const Contact = ({ content }: { content: ContactContent }) => {
 
   const inputClass = (error?: string) =>
     `glass-input w-full px-4 py-3 rounded-xl text-sm ${
-      error ? "!border-red-500/80 focus:!shadow-[0_0_0_3px_rgba(239,68,68,0.2)]" : ""
+      error
+        ? "!border-red-500/80 focus:!shadow-[0_0_0_3px_rgba(239,68,68,0.2)]"
+        : ""
     }`;
 
   return (
@@ -199,7 +208,10 @@ const Contact = ({ content }: { content: ContactContent }) => {
       aria-labelledby="contact-heading"
     >
       <div className="px-4 sm:px-6 lg:px-0 w-full lg:w-[85%] max-w-7xl mx-auto">
-        <Reveal variant="blur-in" className="flex flex-col gap-4 max-w-xl mb-12">
+        <Reveal
+          variant="blur-in"
+          className="flex flex-col gap-4 max-w-xl mb-12"
+        >
           <span className="glass-pill w-fit px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent)]">
             Get In Touch
           </span>
@@ -375,14 +387,14 @@ const Contact = ({ content }: { content: ContactContent }) => {
                 <h3 className="text-xl sm:text-2xl font-bold text-[var(--text-heading)] mb-2">
                   Contact Information
                 </h3>
-                <p className="text-sm text-[var(--text-muted)]">
+                <p className="text-sm text-[var(--text-muted)] mb-4">
                   {content.description}
                 </p>
               </div>
 
               <a
                 href={`mailto:${content.email}`}
-                className="group flex items-center gap-4 p-4 rounded-2xl border border-[var(--border-glass)] bg-white/[0.03] hover:border-[var(--border-glass-hover)] transition-all"
+                className="group flex items-center gap-4 p-4 rounded-2xl border border-[var(--border-glass)] bg-white/[0.03] hover:border-[var(--border-glass-hover)] transition-all mb-5"
               >
                 <span
                   className="p-3.5 rounded-xl text-white shrink-0 shadow-md transition-transform group-hover:scale-110"
@@ -403,17 +415,54 @@ const Contact = ({ content }: { content: ContactContent }) => {
                 </div>
               </a>
 
-              {content.phone && <a href={`tel:${content.phone}`} className="group flex items-center gap-4 p-4 rounded-2xl border border-[var(--border-glass)] bg-white/[0.03] hover:border-[var(--border-glass-hover)] transition-all">
-                <span className="p-3.5 rounded-xl text-white shrink-0 shadow-md" style={{ background: "linear-gradient(135deg, var(--accent), var(--accent-2))" }}><Phone className="w-5 h-5" /></span>
-                <div><p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">Phone</p><p className="text-sm sm:text-base font-medium text-[var(--text-heading)]">{content.phone}</p></div>
-              </a>}
+              {content.phone && (
+                <a
+                  href={`tel:${content.phone}`}
+                  className="group flex items-center gap-4 p-4 rounded-2xl border border-[var(--border-glass)] bg-white/[0.03] hover:border-[var(--border-glass-hover)] transition-all"
+                >
+                  <span
+                    className="p-3.5 rounded-xl text-white shrink-0 shadow-md"
+                    style={{
+                      background:
+                        "linear-gradient(135deg, var(--accent), var(--accent-2))",
+                    }}
+                  >
+                    <Phone className="w-5 h-5" />
+                  </span>
+                  <div>
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                      Phone
+                    </p>
+                    <p className="text-sm sm:text-base font-medium text-[var(--text-heading)]">
+                      {content.phone}
+                    </p>
+                  </div>
+                </a>
+              )}
 
-              {content.location && <div className="flex items-center gap-4 p-4 rounded-2xl border border-[var(--border-glass)] bg-white/[0.03]">
-                <span className="p-3.5 rounded-xl text-white shrink-0 shadow-md" style={{ background: "linear-gradient(135deg, var(--accent), var(--accent-2))" }}><MapPin className="w-5 h-5" /></span>
-                <div><p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">Location</p><p className="text-sm sm:text-base font-medium text-[var(--text-heading)]">{content.location}</p></div>
-              </div>}
+              {content.location && (
+                <div className="flex items-center gap-4 p-4 rounded-2xl border border-[var(--border-glass)] bg-white/[0.03]">
+                  <span
+                    className="p-3.5 rounded-xl text-white shrink-0 shadow-md"
+                    style={{
+                      background:
+                        "linear-gradient(135deg, var(--accent), var(--accent-2))",
+                    }}
+                  >
+                    <MapPin className="w-5 h-5" />
+                  </span>
+                  <div>
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                      Location
+                    </p>
+                    <p className="text-sm sm:text-base font-medium text-[var(--text-heading)]">
+                      {content.location}
+                    </p>
+                  </div>
+                </div>
+              )}
 
-              <div className="glass-pill rounded-2xl p-4 flex items-center gap-3">
+              <div className="glass-pill rounded-2xl p-4 flex items-center gap-4 mb-5">
                 <Sparkles className="w-5 h-5 text-[var(--accent-2)] shrink-0" />
                 <p className="text-xs sm:text-sm text-[var(--text-body)]">
                   {content.availability}
@@ -436,7 +485,10 @@ const Contact = ({ content }: { content: ContactContent }) => {
                       className="btn-glass p-3.5 rounded-2xl inline-flex items-center gap-2 text-sm font-medium"
                       aria-label={`Visit my ${link.name} profile`}
                     >
-                      {socialLinks.find((social) => social.name === link.name)?.icon}
+                      {
+                        socialLinks.find((social) => social.name === link.name)
+                          ?.icon
+                      }
                       <span className="hidden sm:inline text-xs">
                         {link.name}
                       </span>

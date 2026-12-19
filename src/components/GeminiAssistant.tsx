@@ -21,7 +21,7 @@ const INITIAL_MESSAGE: Message = {
   id: "welcome",
   role: "assistant",
   content:
-    "Hi! I'm **Gemini**, Junaid's AI portfolio assistant. Ask me anything about his projects, skills, services, education, or how to collaborate.",
+    "Hi! I'm **Junii AI**, Junaid's AI portfolio assistant. Ask me anything about his projects, skills, services, education, or how to collaborate.",
 };
 
 const GeminiIcon = ({ className = "w-5 h-5" }: { className?: string }) => (
@@ -164,11 +164,11 @@ const GeminiAssistant = () => {
             exit={{ opacity: 0, y: 16, scale: 0.94 }}
             transition={{ type: "spring", stiffness: 320, damping: 28 }}
             role="dialog"
-            aria-label="Gemini AI Portfolio Assistant"
+            aria-label="Junii AI Portfolio Assistant"
             className="glass-panel-strong fixed sm:absolute bottom-20 sm:bottom-16 left-4 right-4 sm:left-0 sm:right-auto sm:w-[370px] h-[480px] max-h-[72vh] rounded-3xl flex flex-col overflow-hidden"
           >
             {/* Header */}
-            <div className="flex items-center justify-between px-4 py-3.5 border-b border-[var(--border-glass)] bg-white/[0.03]">
+            <div className="flex items-center justify-between px-4 py-3.5 border-b border-[var(--border-glass)] bg-white/[0.06]">
               <div className="flex items-center gap-2.5">
                 <span className="p-2 rounded-xl bg-white/10 border border-[var(--border-glass)]">
                   <GeminiIcon className="w-4 h-4" />
@@ -176,9 +176,9 @@ const GeminiAssistant = () => {
                 <div className="leading-tight">
                   <div className="flex items-center gap-1.5">
                     <h3 className="text-sm font-bold text-[var(--text-heading)]">
-                      Gemini Assistant
+                      Junii AI
                     </h3>
-                    <span className="px-1.5 py-0.5 rounded-full text-[9px] font-semibold uppercase tracking-wide bg-[rgba(var(--accent-rgb),0.2)] text-[var(--accent)]">
+                    <span className="px-1.5 py-0.5 rounded-full text-[9px] font-semibold uppercase tracking-wide bg-[rgba(var(--accent-rgb),0.1)] text-[var(--accent)]">
                       {mode === "gemini" ? "Live AI" : "Portfolio AI"}
                     </span>
                   </div>
@@ -273,7 +273,7 @@ const GeminiAssistant = () => {
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder="Ask Gemini anything..."
+                placeholder="Ask anything..."
                 aria-label="Ask Gemini Assistant"
                 className="glass-input flex-1 px-3.5 py-2 rounded-full text-xs sm:text-sm"
                 disabled={loading}
@@ -297,7 +297,7 @@ const GeminiAssistant = () => {
         onClick={() => setOpen((prev) => !prev)}
         whileHover={{ scale: 1.06 }}
         whileTap={{ scale: 0.94 }}
-        aria-label={open ? "Close Gemini AI Assistant" : "Open Gemini AI Assistant"}
+        aria-label={open ? "Close AI Assistant" : "Open AI Assistant"}
         aria-expanded={open}
         className="glass-panel-strong h-12 px-4 rounded-full flex items-center gap-2 text-[var(--text-heading)] hover:border-[var(--border-glass-hover)] shadow-xl"
       >
@@ -313,7 +313,7 @@ const GeminiAssistant = () => {
           <GeminiIcon className="w-5 h-5" />
         </motion.span>
         <span className="text-xs font-bold tracking-wide hidden sm:inline">
-          {open ? "Close" : "Ask Gemini"}
+          {open ? "Close" : "Ask Junii"}
         </span>
       </motion.button>
     </div>

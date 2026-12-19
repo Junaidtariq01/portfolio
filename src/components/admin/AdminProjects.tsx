@@ -207,9 +207,7 @@ export default function AdminProjects() {
   return (
     <main className="min-h-screen px-3 py-6 text-[var(--text-heading)] sm:px-8 sm:py-10">
       <div className="mx-auto w-full max-w-6xl">
-        <Link href="/" className="inline-flex items-center gap-2 text-sm text-[var(--text-muted)] transition hover:text-[var(--accent)]">
-          <ArrowLeft className="h-4 w-4" /> View portfolio
-        </Link>
+
 
         {!authenticated ? (
           <section className="glass-panel mx-auto mt-12 max-w-md rounded-3xl p-5 shadow-2xl sm:mt-20 sm:p-8">
@@ -221,6 +219,7 @@ export default function AdminProjects() {
               <input id="admin-password" autoComplete="current-password" type="password" required value={password} onChange={(event) => setPassword(event.target.value)} className={inputClass} />
               {error && <p role="alert" className="text-sm text-rose-700 dark:text-rose-300">{error}</p>}
               <button disabled={busy} className="btn-gradient w-full rounded-xl px-4 py-3 text-sm font-semibold disabled:opacity-50">{busy ? "Signing in…" : "Sign in"}</button>
+              <button disabled={busy} onClick={() => window.location.href = "/"} className="btn-gradient w-full rounded-xl px-4 py-3 text-sm font-semibold disabled:opacity-50">{busy ? "Going back…" : "Back to portfolio"}</button>
             </form>
           </section>
         ) : (
