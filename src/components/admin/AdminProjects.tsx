@@ -205,14 +205,14 @@ export default function AdminProjects() {
   };
 
   return (
-    <main className="min-h-screen px-4 py-10 text-[var(--text-heading)] sm:px-8">
+    <main className="min-h-screen px-3 py-6 text-[var(--text-heading)] sm:px-8 sm:py-10">
       <div className="mx-auto w-full max-w-6xl">
         <Link href="/" className="inline-flex items-center gap-2 text-sm text-[var(--text-muted)] transition hover:text-[var(--accent)]">
           <ArrowLeft className="h-4 w-4" /> View portfolio
         </Link>
 
         {!authenticated ? (
-          <section className="glass-panel mx-auto mt-20 max-w-md rounded-3xl p-8 shadow-2xl">
+          <section className="glass-panel mx-auto mt-12 max-w-md rounded-3xl p-5 shadow-2xl sm:mt-20 sm:p-8">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent)]">Admin access</p>
             <h1 className="mt-3 text-3xl font-bold text-[var(--text-heading)]">Portfolio manager</h1>
             <p className="mt-3 text-sm leading-6 text-[var(--text-body)]">Sign in to manage projects, portfolio sections, theme defaults, and legal pages.</p>
@@ -225,34 +225,34 @@ export default function AdminProjects() {
           </section>
         ) : (
           <>
-            <header className="mt-10 flex flex-wrap items-end justify-between gap-5">
+            <header className="mt-8 flex flex-col items-stretch justify-between gap-4 sm:mt-10 sm:flex-row sm:items-end sm:gap-5">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent)]">Admin</p>
                 <h1 className="mt-2 text-3xl font-bold text-[var(--text-heading)] sm:text-4xl">Portfolio manager</h1>
                 <p className="mt-2 text-sm text-[var(--text-muted)]">Project edits and website content are saved to MongoDB.</p>
               </div>
-              <button onClick={signOut} className="btn-glass inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm"><LogOut className="h-4 w-4" /> Sign out</button>
+              <button onClick={signOut} className="btn-glass inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm sm:w-auto"><LogOut className="h-4 w-4" /> Sign out</button>
             </header>
 
-            <div className="mt-7 flex gap-2 border-b border-[var(--border-glass)] pb-3">
-              <button onClick={() => setActiveTab("projects")} className={`${activeTab === "projects" ? "btn-gradient" : "btn-glass"} rounded-xl px-4 py-2 text-sm font-semibold`}>Projects</button>
-              <button onClick={() => { setActiveTab("content"); if (Object.keys(contentDocuments).length === 0) loadContent().catch((caught) => setError(caught instanceof Error ? caught.message : "Could not load content.")); }} className={`${activeTab === "content" ? "btn-gradient" : "btn-glass"} rounded-xl px-4 py-2 text-sm font-semibold`}>Website content</button>
+            <div className="mt-6 grid grid-cols-2 gap-2 border-b border-[var(--border-glass)] pb-3 sm:mt-7 sm:flex">
+              <button onClick={() => setActiveTab("projects")} className={`${activeTab === "projects" ? "btn-gradient" : "btn-glass"} min-w-0 rounded-xl px-3 py-2.5 text-center text-xs font-semibold sm:px-4 sm:text-sm`}>Projects</button>
+              <button onClick={() => { setActiveTab("content"); if (Object.keys(contentDocuments).length === 0) loadContent().catch((caught) => setError(caught instanceof Error ? caught.message : "Could not load content.")); }} className={`${activeTab === "content" ? "btn-gradient" : "btn-glass"} min-w-0 rounded-xl px-3 py-2.5 text-center text-xs font-semibold sm:px-4 sm:text-sm`}>Website content</button>
             </div>
 
-            {error && <p role="alert" className="mt-6 rounded-xl border border-rose-500/25 bg-rose-500/10 p-4 text-sm text-rose-700 dark:text-rose-200">{error}</p>}
-            {notice && <p role="status" className="mt-6 rounded-xl border border-emerald-500/25 bg-emerald-500/10 p-4 text-sm text-emerald-700 dark:text-emerald-200">{notice}</p>}
+            {error && <p role="alert" className="mt-5 break-words rounded-xl border border-rose-500/25 bg-rose-500/10 p-3 text-sm text-rose-700 dark:text-rose-200 sm:mt-6 sm:p-4">{error}</p>}
+            {notice && <p role="status" className="mt-5 break-words rounded-xl border border-emerald-500/25 bg-emerald-500/10 p-3 text-sm text-emerald-700 dark:text-emerald-200 sm:mt-6 sm:p-4">{notice}</p>}
 
             {activeTab === "projects" ? (
-            <div className="mt-8 grid gap-7 lg:grid-cols-[0.85fr_1.4fr]">
-              <section className="glass-panel h-fit rounded-2xl p-5">
+            <div className="mt-5 grid min-w-0 gap-4 sm:mt-8 sm:gap-7 lg:grid-cols-[0.85fr_1.4fr]">
+              <section className="glass-panel h-fit min-w-0 rounded-2xl p-4 sm:p-5">
                 <div className="mb-4 flex items-center justify-between gap-3">
                   <h2 className="font-semibold">Projects ({projects.length})</h2>
                   <button onClick={addProject} className="btn-gradient inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold"><Plus className="h-4 w-4" /> Add project</button>
                 </div>
-                <div className="space-y-2">
+                <div className="max-h-56 space-y-2 overflow-y-auto overscroll-contain pr-1 lg:max-h-none lg:overflow-visible">
                   {projects.map((project) => (
-                    <div key={project.id} className={`flex items-center gap-2 rounded-xl border p-3 ${draft.id === project.id && !isNew ? "border-[var(--accent)] bg-[rgba(var(--accent-rgb),0.12)]" : "border-[var(--border-glass)] bg-[var(--surface-glass)]"}`}>
-                      <button onClick={() => editProject(project)} className="min-w-0 flex-1 text-left">
+                    <div key={project.id} className={`flex min-h-14 items-center gap-2 rounded-xl border p-2.5 sm:p-3 ${draft.id === project.id && !isNew ? "border-[var(--accent)] bg-[rgba(var(--accent-rgb),0.12)]" : "border-[var(--border-glass)] bg-[var(--surface-glass)]"}`}>
+                      <button onClick={() => editProject(project)} className="min-h-10 min-w-0 flex-1 text-left">
                         <span className="block truncate text-sm font-medium text-[var(--text-heading)]">{project.title}</span>
                         <span className="mt-1 block text-xs text-[var(--text-muted)]">{project.category} · {project.year}</span>
                       </button>
@@ -263,12 +263,12 @@ export default function AdminProjects() {
                 </div>
               </section>
 
-              <form onSubmit={saveProject} className="glass-panel space-y-5 rounded-2xl p-5 sm:p-7">
-                <div className="flex items-center justify-between gap-3">
+              <form onSubmit={saveProject} className="glass-panel min-w-0 space-y-5 rounded-2xl p-4 sm:p-7">
+                <div className="sticky top-2 z-20 -mx-1 flex items-center justify-between gap-2 rounded-xl bg-[var(--bg-primary)]/85 p-2 backdrop-blur-xl sm:static sm:mx-0 sm:gap-3 sm:bg-transparent sm:p-0 sm:backdrop-blur-none">
                   <h2 className="text-lg font-semibold">{isNew ? "New project" : `Edit project #${draft.id || "—"}`}</h2>
-                  <button disabled={busy} className="btn-gradient inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold disabled:opacity-50"><Save className="h-4 w-4" /> Save</button>
+                  <button disabled={busy} className="btn-gradient inline-flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-xs font-semibold disabled:opacity-50 sm:px-4 sm:text-sm"><Save className="h-4 w-4" /> Save</button>
                 </div>
-                <div className="grid gap-4 sm:grid-cols-2">
+                <div className="grid min-w-0 gap-4 sm:grid-cols-2">
                   <label className="space-y-2 text-xs text-[var(--text-muted)]">Project title<input required value={draft.title} onChange={(event) => setDraft({ ...draft, title: event.target.value })} className={inputClass} /></label>
                   <label className="space-y-2 text-xs text-[var(--text-muted)]">Category<input required value={draft.category} onChange={(event) => setDraft({ ...draft, category: event.target.value })} className={inputClass} /></label>
                   <label className="space-y-2 text-xs text-[var(--text-muted)]">Date or year<input required value={draft.year} onChange={(event) => setDraft({ ...draft, year: event.target.value })} className={inputClass} /></label>
@@ -281,8 +281,14 @@ export default function AdminProjects() {
               </form>
             </div>
             ) : (
-              <div className="mt-8 grid gap-7 lg:grid-cols-[0.7fr_1.5fr]">
-                <section className="glass-panel h-fit rounded-2xl p-5">
+              <div className="mt-5 grid min-w-0 gap-4 sm:mt-8 sm:gap-7 lg:grid-cols-[0.7fr_1.5fr]">
+                <label className="block space-y-2 text-xs font-semibold text-[var(--text-muted)] lg:hidden">
+                  Choose a section
+                  <select value={activeSection} onChange={(event) => selectContentSection(event.target.value as ContentSection)} className={inputClass}>
+                    {(Object.keys(contentLabels) as ContentSection[]).map((section) => <option key={section} value={section}>{contentLabels[section]}</option>)}
+                  </select>
+                </label>
+                <section className="glass-panel hidden h-fit rounded-2xl p-5 lg:block">
                   <h2 className="mb-4 font-semibold">Edit a section</h2>
                   <div className="space-y-2">
                     {(Object.keys(contentLabels) as ContentSection[]).map((section) => (
@@ -290,10 +296,10 @@ export default function AdminProjects() {
                     ))}
                   </div>
                 </section>
-                <form onSubmit={saveContent} className="glass-panel space-y-4 rounded-2xl p-5 sm:p-7">
-                  <div className="flex flex-wrap items-center justify-between gap-3">
+                <form onSubmit={saveContent} className="glass-panel min-w-0 space-y-4 rounded-2xl p-4 sm:p-7">
+                  <div className="sticky top-2 z-20 -mx-1 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[var(--bg-primary)]/85 p-2 backdrop-blur-xl sm:static sm:mx-0 sm:gap-3 sm:bg-transparent sm:p-0 sm:backdrop-blur-none">
                     <div><h2 className="text-lg font-semibold text-[var(--text-heading)]">{contentLabels[activeSection]}</h2><p className="mt-1 text-xs text-[var(--text-muted)]">Edit the fields below, then save.</p></div>
-                    <button disabled={busy} className="btn-gradient inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold disabled:opacity-50"><Save className="h-4 w-4" /> Save section</button>
+                    <button disabled={busy} className="btn-gradient inline-flex min-h-10 items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-xs font-semibold disabled:opacity-50 sm:px-4 sm:text-sm"><Save className="h-4 w-4" /> Save section</button>
                   </div>
                   <p className="text-sm leading-6 text-[var(--text-muted)]">Update the text, links, and list items here. Use the add and remove controls to manage repeated entries.</p>
                   {contentSchemas[activeSection] && <ContentFields value={contentDraft} schema={contentSchemas[activeSection]!} onChange={setContentDraft} />}
