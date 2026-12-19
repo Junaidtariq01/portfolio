@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import AmbientBackground from "@/components/AmbientBackground";
 import CustomCursor from "@/components/CustomCursor";
 import GeminiAssistant from "@/components/GeminiAssistant";
+import InitialPageLoader from "@/components/InitialPageLoader";
 import { ThemeProvider } from "@/context/ThemeContext";
 import { MotionProvider } from "@/components/ui/MotionPrimitives";
 import { getSiteContent } from "@/lib/site-content";
@@ -80,6 +81,7 @@ export default async function RootLayout({
       <body className="antialiased selection:bg-[var(--accent)]/30">
         <ThemeProvider defaultTheme={defaultTheme as unknown as { mode?: "dark" | "light"; presetId?: string }}>
           <MotionProvider>
+            <InitialPageLoader />
             <AmbientBackground />
             <CustomCursor />
             <Navbar />

@@ -50,6 +50,29 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+.site-loader {
+  transition: opacity 450ms ease;
+}
+
+.site-loader-spinner {
+  animation: siteLoaderSpin 1s linear infinite;
+}
+
+@keyframes siteLoaderSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-loader,
+  .site-loader-spinner {
+    transition-duration: 0.01ms;
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+  }
+}
+
 @layer base {
   button,
   [role="button"] {
