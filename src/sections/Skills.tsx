@@ -5,26 +5,6 @@ import { motion } from "framer-motion";
 import { Clock, Moon, Sun } from "lucide-react";
 import { GlassCard, Reveal } from "@/components/ui/MotionPrimitives";
 
-const skills = [
-  "React",
-  "Next.js",
-  "TypeScript",
-  "Tailwind",
-  "Node.js",
-  "Express",
-  "MongoDB",
-  "PostgreSQL",
-  "Python",
-  "Django",
-  "FastAPI",
-  "AWS",
-  "Docker",
-  "REST API",
-  "IoT",
-  "Git",
-  "Cloudflare",
-];
-
 const skillColors = [
   "#38BDF8",
   "#86EFAC",
@@ -204,13 +184,14 @@ function useDayNightCycle(mode: SkyMode) {
   }, [hours, mode]);
 }
 
-const Skills: React.FC = () => {
+const Skills: React.FC<{ content: { items: string[] } }> = ({ content }) => {
+  const skills = content.items;
   const [skyMode, setSkyMode] = useState<SkyMode>("auto");
   const [hoveredSkill, setHoveredSkill] = useState<string | null>(null);
 
   const { cargoSkills, bedTop, bedRight, middleWheelX, rearWheelX } = useMemo(
     () => createCargoLayout(skills),
-    []
+    [skills]
   );
 
   const { isDay, progress } = useDayNightCycle(skyMode);
@@ -244,7 +225,7 @@ const Skills: React.FC = () => {
               className="relative w-full transition-colors duration-700"
               style={{
                 background: isDay
-                  ? "linear-gradient(180deg, #0ea5e9 0%, #38bdf8 48%, #bae6fd 72%, #1e293b 72%, #0f172a 100%)"
+                  ? "radial-gradient(ellipse 58% 30% at 50% 68%, rgba(255,241,210,0.72) 0%, rgba(255,241,210,0) 100%), linear-gradient(180deg, #5b9fd4 0%, #79b9e1 30%, #b8d8e8 58%, #f0d3ad 71.5%, #405461 72.5%, #1e293b 100%)"
                   : "linear-gradient(180deg, #090d1f 0%, var(--bg-primary) 52%, #131c36 72%, #0a0f1c 72%, #050811 100%)",
               }}
             >
@@ -376,6 +357,12 @@ const Skills: React.FC = () => {
                 className="pointer-events-none absolute inset-x-0 bottom-0 h-[28%] min-h-[120px] overflow-hidden"
                 aria-hidden="true"
               >
+                <div
+                  className="absolute inset-0"
+                  style={{
+                    background: "linear-gradient(180deg, rgba(71,85,105,0.82), rgba(30,41,59,0.96) 24%, rgba(15,23,42,0.99))",
+                  }}
+                />
                 <div className="absolute inset-x-0 top-0 h-2 bg-white/15" />
                 <div
                   className="road-dash-scroll absolute left-0 -right-[168px] top-[46%] h-1.5"
@@ -388,8 +375,8 @@ const Skills: React.FC = () => {
               </div>
 
               {/* Inner Grid Content */}
-              <div className="relative z-10 p-6 sm:p-10 lg:p-12 flex flex-col lg:flex-row items-center justify-between gap-10">
-                {/* Left Text + Interactive Skill Chips */}
+              <div className="relative z-10 p-6 sm:p-10 lg:p-12 flex flex-col lg:flex-row lg:items-start justify-between gap-10">
+                {/* Section heading and description */}
                 <div className="flex flex-col gap-5 max-w-lg w-full">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <span
@@ -459,42 +446,10 @@ const Skills: React.FC = () => {
                       isDay ? "text-slate-800/85" : "text-white/75"
                     }`}
                   >
-                    Hover any skill to highlight its crate on the carrier—from
-                    modern React frontends to scalable APIs, AI pipelines, and
-                    cloud deployments.
+                    Each skill travels inside the carrier as the truck rolls
+                    along the road, with a gentle suspension motion keeping
+                    the crates settled in the bed.
                   </p>
-
-                  {/* Interactive Skill Pill Cloud */}
-                  <div className="flex flex-wrap gap-2 pt-1">
-                    {skills.map((skill, idx) => {
-                      const isHovered = hoveredSkill === skill;
-                      const color = skillColors[idx % skillColors.length];
-                      return (
-                        <button
-                          key={skill}
-                          type="button"
-                          onMouseEnter={() => setHoveredSkill(skill)}
-                          onMouseLeave={() => setHoveredSkill(null)}
-                          onFocus={() => setHoveredSkill(skill)}
-                          onBlur={() => setHoveredSkill(null)}
-                          className={`px-3 py-1 rounded-full text-xs font-semibold backdrop-blur-md border transition-all duration-200 ${
-                            isHovered
-                              ? "scale-105 text-slate-950 shadow-lg"
-                              : isDay
-                                ? "bg-white/60 border-slate-900/15 text-slate-900 hover:bg-white/90"
-                                : "bg-white/10 border-white/15 text-white/90 hover:bg-white/20"
-                          }`}
-                          style={
-                            isHovered
-                              ? { backgroundColor: color, borderColor: color }
-                              : undefined
-                          }
-                        >
-                          {skill}
-                        </button>
-                      );
-                    })}
-                  </div>
                 </div>
 
                 {/* Right Animated SVG Truck Scene */}
@@ -682,32 +637,28 @@ const Skills: React.FC = () => {
                         />
 
                         {/* Slowly Rotating Subtle Solar Rays */}
-                        <motion.g
-                          animate={{ rotate: 360 }}
-                          transition={{
-                            duration: 80,
-                            repeat: Infinity,
-                            ease: "linear",
-                          }}
-                          style={{
-                            transformBox: "fill-box",
-                            transformOrigin: "center",
-                          }}
-                          opacity="0.3"
-                        >
-                          {Array.from({ length: 12 }).map((_, i) => (
+                        <g opacity="0.46">
+                          <animateTransform
+                            attributeName="transform"
+                            type="rotate"
+                            from="0 0 0"
+                            to="360 0 0"
+                            dur="48s"
+                            repeatCount="indefinite"
+                          />
+                          {Array.from({ length: 16 }).map((_, i) => (
                             <path
                               key={i}
                               d={
                                 i % 2 === 0
-                                  ? "M0 -34 L3.5 -70 L0 -76 L-3.5 -70 Z"
-                                  : "M0 -34 L2.4 -54 L0 -60 L-2.4 -54 Z"
+                                  ? "M0 -36 L3 -62 L0 -80 L-3 -62 Z"
+                                  : "M0 -36 L2 -52 L0 -64 L-2 -52 Z"
                               }
-                              fill="#FEF08A"
-                              transform={`rotate(${i * 30})`}
+                              fill={i % 2 === 0 ? "#FFF6D5" : "#FFE8A3"}
+                              transform={`rotate(${i * 22.5})`}
                             />
                           ))}
-                        </motion.g>
+                        </g>
 
                         {/* Chromosphere Rim Glow */}
                         <circle r="39" fill="url(#sunChromosphere)" />
@@ -742,17 +693,18 @@ const Skills: React.FC = () => {
                     {/* Day Clouds */}
                     {isDay &&
                       [
-                        { cx: 110, cy: 78 },
-                        { cx: 310, cy: 52 },
-                        { cx: 520, cy: 90 },
+                        { cx: 140, cy: 48 },
+                        { cx: 390, cy: 30 },
+                        { cx: 590, cy: 50 },
                       ].map((cloud, i) => (
                         <motion.g
                           key={i}
-                          animate={{ x: [-18, 18, -18] }}
+                          animate={{ x: [-22, 22] }}
                           transition={{
-                            duration: 12 + i * 3,
+                            duration: 58 + i * 14,
                             repeat: Infinity,
-                            ease: "easeInOut",
+                            repeatType: "mirror",
+                            ease: "linear",
                           }}
                           opacity={0.9}
                         >
@@ -943,9 +895,9 @@ const Skills: React.FC = () => {
                     {/* Cargo Truck */}
                     <motion.g
                       filter="url(#softShadow)"
-                      animate={{ y: [0, -2, 0, 1.5, 0] }}
+                      animate={{ y: [0, -1.5, 0, 1, 0] }}
                       transition={{
-                        duration: 1.9,
+                        duration: 3.8,
                         repeat: Infinity,
                         ease: "easeInOut",
                       }}
@@ -1015,20 +967,18 @@ const Skills: React.FC = () => {
                             <motion.g
                               key={skill.name}
                               animate={{
-                                y: isActive
-                                  ? -10
-                                  : [0, index % 2 === 0 ? -3 : 3, 0],
+                                y: isActive ? -8 : [0, -1.5, 0, 1, 0],
                                 scale: isActive ? 1.08 : 1,
                                 opacity: isDimmed ? 0.35 : 1,
                               }}
                               transition={
                                 isActive
-                                  ? { duration: 0.2 }
+                                  ? { duration: 0.5, ease: [0.22, 1, 0.36, 1] }
                                   : {
-                                      duration: 2.5 + index * 0.06,
+                                      duration: 3.8,
                                       repeat: Infinity,
                                       ease: "easeInOut",
-                                      delay: index * 0.06,
+                                      delay: (index % 4) * 0.025,
                                     }
                               }
                               style={{
@@ -1133,8 +1083,18 @@ const Skills: React.FC = () => {
                         />
 
                         {/* Wheels */}
-                        {[168, middleWheelX, rearWheelX].map((wx) => (
-                          <g key={wx}>
+                        {[168, middleWheelX, rearWheelX].map((wx, index) => (
+                          <motion.g
+                            key={wx}
+                            animate={{ y: [0, -1, 0, 0.5, 0] }}
+                            transition={{
+                              duration: 3.8,
+                              delay: index * 0.045,
+                              repeat: Infinity,
+                              ease: "easeInOut",
+                            }}
+                          >
+                          <g>
                             <animateTransform
                               attributeName="transform"
                               type="rotate"
@@ -1166,6 +1126,7 @@ const Skills: React.FC = () => {
                               opacity="0.65"
                             />
                           </g>
+                          </motion.g>
                         ))}
                       </g>
                     </motion.g>

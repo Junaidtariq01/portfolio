@@ -6,22 +6,18 @@ import { useEffect, useState } from "react";
 import { ArrowDown, ArrowUpRight, Code2, Cpu, Sparkles } from "lucide-react";
 import { MagneticButton } from "@/components/ui/MotionPrimitives";
 
-const roles = [
-  "Full Stack Developer",
-  "AI & IoT Engineer",
-  "UI/UX Architect",
-  "Cloud & API Builder",
-];
+type HeroContent = { name: string; availability: string; headlineStart: string; headlineAccent: string; headlineEnd: string; roles: string[]; introduction: string; primaryButton: string; secondaryButton: string; image: string; badges: { title: string; subtitle: string }[] };
 
-const Hero = () => {
+const Hero = ({ content }: { content: HeroContent }) => {
   const [roleIndex, setRoleIndex] = useState(0);
 
   useEffect(() => {
+    setRoleIndex(0);
     const timer = window.setInterval(() => {
-      setRoleIndex((prev) => (prev + 1) % roles.length);
+      setRoleIndex((prev) => (prev + 1) % content.roles.length);
     }, 3200);
     return () => window.clearInterval(timer);
-  }, []);
+  }, [content.roles.length]);
 
   const scrollTo = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
@@ -48,7 +44,7 @@ const Hero = () => {
               <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400" />
             </span>
             <span className="text-xs font-medium tracking-wide text-[var(--text-body)]">
-              Available for freelance &amp; full-time roles
+              {content.availability}
             </span>
           </motion.div>
 
@@ -60,15 +56,15 @@ const Hero = () => {
             className="space-y-3"
           >
             <p className="text-sm sm:text-base font-semibold uppercase tracking-[0.22em] text-[var(--accent)]">
-              Junaid Tariq
+              {content.name}
             </p>
             <h1
               id="hero-heading"
               className="text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-extrabold tracking-tight leading-[1.08] text-[var(--text-heading)]"
             >
-              Building{" "}
-              <span className="text-gradient">Digital Products</span> That
-              Stand Out
+              {content.headlineStart}{" "}
+              <span className="text-gradient">{content.headlineAccent}</span>{" "}
+              {content.headlineEnd}
             </h1>
           </motion.div>
 
@@ -84,14 +80,14 @@ const Hero = () => {
             <div className="relative overflow-hidden h-8 min-w-[230px] text-center lg:text-left">
               <AnimatePresence mode="wait">
                 <motion.span
-                  key={roles[roleIndex]}
+                  key={content.roles[roleIndex]}
                   initial={{ y: 22, opacity: 0, filter: "blur(4px)" }}
                   animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
                   exit={{ y: -22, opacity: 0, filter: "blur(4px)" }}
                   transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                   className="block whitespace-nowrap text-[var(--text-heading)]"
                 >
-                  {roles[roleIndex]}
+                  {content.roles[roleIndex]}
                 </motion.span>
               </AnimatePresence>
             </div>
@@ -103,9 +99,7 @@ const Hero = () => {
             transition={{ duration: 0.55, delay: 0.25 }}
             className="text-sm sm:text-base leading-7 text-[var(--text-body)] max-w-md"
           >
-            I create seamless, scalable, and user-centric digital experiences,
-            from interactive frontends to intelligent AI-powered backend
-            architectures.
+            {content.introduction}
           </motion.p>
 
           {/* CTA Buttons */}
@@ -120,7 +114,7 @@ const Hero = () => {
               ariaLabel="See my portfolio work"
               className="btn-gradient h-12 px-7 rounded-full text-sm font-bold inline-flex items-center gap-2"
             >
-              <span>See My Work</span>
+              <span>{content.primaryButton}</span>
               <ArrowUpRight className="w-4 h-4" />
             </MagneticButton>
 
@@ -131,7 +125,7 @@ const Hero = () => {
               whileTap={{ scale: 0.97 }}
               className="btn-glass h-12 px-7 rounded-full text-sm font-semibold"
             >
-              Let&apos;s Talk
+              {content.secondaryButton}
             </motion.button>
           </motion.div>
         </div>
@@ -159,8 +153,8 @@ const Hero = () => {
                 priority
                 fill
                 sizes="(max-width: 768px) 90vw, 520px"
-                src="/images/hero-desktop.webp"
-                alt="Junaid Tariq — Full Stack Developer illustration"
+                src={content.image}
+                alt={`${content.name} portfolio hero image`}
                 className="object-contain drop-shadow-2xl"
               />
             </div>
@@ -178,10 +172,10 @@ const Hero = () => {
               </span>
               <div className="leading-tight">
                 <p className="text-xs font-bold text-[var(--text-heading)]">
-                  Full Stack
+                  {content.badges[0]?.title}
                 </p>
                 <p className="text-[11px] text-[var(--text-muted)]">
-                  Next.js • Node • Python
+                  {content.badges[0]?.subtitle}
                 </p>
               </div>
             </div>
@@ -199,10 +193,10 @@ const Hero = () => {
               </span>
               <div className="leading-tight">
                 <p className="text-xs font-bold text-[var(--text-heading)]">
-                  AI &amp; IoT
+                  {content.badges[1]?.title}
                 </p>
                 <p className="text-[11px] text-[var(--text-muted)]">
-                  Autonomous Agents
+                  {content.badges[1]?.subtitle}
                 </p>
               </div>
             </div>

@@ -2,14 +2,13 @@
 
 import PortfolioCard from "@/components/cards/portfolio";
 import ProjectModal from "@/components/ProjectModal";
-import { projects } from "@/static/portfolio";
 import type { projectProps } from "@/types/project";
 import React, { useState, useMemo } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Search, Grid, List, X } from "lucide-react";
 import { Reveal } from "@/components/ui/MotionPrimitives";
 
-const Portfolio = () => {
+const Portfolio = ({ projects }: { projects: projectProps[] }) => {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [isGridView, setIsGridView] = useState(true);

@@ -6,36 +6,9 @@ import { Reveal } from "@/components/ui/MotionPrimitives";
 
 const currentYear = new Date().getFullYear();
 
-const footerLinks = [
-  {
-    title: "Navigation",
-    links: [
-      { name: "Home", href: "/#hero" },
-      { name: "About", href: "/#about" },
-      { name: "Services", href: "/#services" },
-      { name: "Portfolio", href: "/#portfolio" },
-    ],
-  },
-  {
-    title: "Services",
-    links: [
-      { name: "Web Development", href: "/#services" },
-      { name: "IoT & AI Integration", href: "/#services" },
-      { name: "UI/UX Design", href: "/#services" },
-      { name: "Consulting", href: "/#services" },
-    ],
-  },
-  {
-    title: "Legal",
-    links: [
-      { name: "Privacy Policy", href: "/privacy" },
-      { name: "Terms of Service", href: "/terms" },
-      { name: "Contact", href: "/#contact" },
-    ],
-  },
-];
+type FooterContent = { name: string; description: string; copyright: string; navigation: { title: string; links: { name: string; href: string }[] }[] };
 
-const Footer = () => {
+const Footer = ({ content }: { content: FooterContent }) => {
   return (
     <footer className="relative pt-16 pb-10 px-4 sm:px-6 lg:px-0">
       <div className="w-full lg:w-[85%] max-w-7xl mx-auto">
@@ -47,17 +20,19 @@ const Footer = () => {
                 href="/#hero"
                 className="text-2xl font-extrabold tracking-tight text-[var(--text-heading)] inline-block"
               >
-                Junaid <span className="text-gradient">Tariq</span>
+                {content.name}
               </Link>
               <p className="text-sm leading-6 text-[var(--text-muted)] max-w-xs">
-                Creating seamless, scalable, and user-centric digital
-                experiences, from interactive frontends to intelligent backend
-                architectures.
+                {content.description}
               </p>
             </Reveal>
 
             {/* Navigation Groups */}
-            {footerLinks.map((section, index) => (
+            {content.navigation.map((section, index) => {
+              const links = section.title === "Navigation"
+                ? [...section.links.filter((link) => link.name.toLowerCase() !== "tools"), { name: "Tools", href: "/tools" }]
+                : section.links;
+              return (
               <Reveal
                 key={section.title}
                 variant="fade-up"
@@ -68,7 +43,7 @@ const Footer = () => {
                   {section.title}
                 </h3>
                 <ul className="space-y-2.5">
-                  {section.links.map((link) => (
+                  {links.map((link) => (
                     <li key={link.name}>
                       <Link
                         href={link.href}
@@ -80,13 +55,14 @@ const Footer = () => {
                   ))}
                 </ul>
               </Reveal>
-            ))}
+              );
+            })}
           </div>
 
           {/* Bottom Bar */}
           <div className="mt-12 pt-6 border-t border-[var(--border-glass)] flex flex-col sm:flex-row justify-between items-center gap-4">
             <p className="text-xs text-[var(--text-muted)]">
-              © {currentYear} Junaid Tariq. All rights reserved.
+              © {currentYear} {content.name}. {content.copyright}
             </p>
             <div className="flex flex-wrap items-center justify-center gap-6 text-xs">
               <Link

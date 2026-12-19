@@ -7,6 +7,7 @@ import CustomCursor from "@/components/CustomCursor";
 import GeminiAssistant from "@/components/GeminiAssistant";
 import { ThemeProvider } from "@/context/ThemeContext";
 import { MotionProvider } from "@/components/ui/MotionPrimitives";
+import { getSiteContent } from "@/lib/site-content";
 import "./globals.css";
 
 const local = LocalFont({
@@ -60,11 +61,15 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export const dynamic = "force-dynamic";
+
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const siteContent = await getSiteContent();
+  const defaultTheme = siteContent.theme;
   return (
     <html
       lang="en"
@@ -73,7 +78,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="antialiased selection:bg-[var(--accent)]/30">
-        <ThemeProvider>
+        <ThemeProvider defaultTheme={defaultTheme as unknown as { mode?: "dark" | "light"; presetId?: string }}>
           <MotionProvider>
             <AmbientBackground />
             <CustomCursor />

@@ -376,7 +376,7 @@ html[data-mode="light"] .ambient-orb {
 }
 
 .road-dash-scroll {
-  animation: roadDashScroll 1.5s linear infinite;
+  animation: roadDashScroll 1.6s linear infinite;
   will-change: transform;
 }
 

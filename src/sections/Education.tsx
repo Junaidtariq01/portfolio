@@ -1,12 +1,13 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { education } from "@/static/education";
 import type { Education as EducationItem } from "@/static/education";
 import { Award, Calendar, GraduationCap, MapPin } from "lucide-react";
 import { GlassCard, Reveal } from "@/components/ui/MotionPrimitives";
 
-const Education = () => {
+type EducationContent = { heading: string; description: string; items: EducationItem[] };
+
+const Education = ({ content }: { content: EducationContent }) => {
   return (
     <section
       id="education"
@@ -24,12 +25,11 @@ const Education = () => {
             id="education-heading"
             className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[var(--text-heading)] leading-tight tracking-tight"
           >
-            My Learning <span className="text-gradient">Journey</span>
+            {content.heading}
           </h2>
 
           <p className="text-sm sm:text-base leading-7 text-[var(--text-body)]">
-            My academic foundation and continuous exploration across software
-            engineering, AI systems, and IoT architecture.
+            {content.description}
           </p>
         </Reveal>
 
@@ -50,7 +50,7 @@ const Education = () => {
           />
 
           <div className="space-y-6">
-            {education.map((edu: EducationItem, index: number) => (
+            {content.items.map((edu: EducationItem, index: number) => (
               <Reveal
                 key={edu.degree}
                 variant="fade-left"

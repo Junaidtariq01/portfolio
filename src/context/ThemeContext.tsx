@@ -295,12 +295,19 @@ function applyThemeToDom(state: ThemeState) {
   );
 }
 
-export function ThemeProvider({ children }: { children: React.ReactNode }) {
+export function ThemeProvider({ children, defaultTheme }: { children: React.ReactNode; defaultTheme?: Partial<Pick<ThemeState, "mode" | "presetId">> }) {
   const [state, setState] = useState<ThemeState>(DEFAULT_STATE);
   const [hydrated, setHydrated] = useState(false);
 
   // Load saved preferences once on mount
   useEffect(() => {
+    const siteDefault: ThemeState = {
+      ...DEFAULT_STATE,
+      mode: defaultTheme?.mode === "light" ? "light" : "dark",
+      presetId: PALETTE_PRESETS.some((preset) => preset.id === defaultTheme?.presetId)
+        ? (defaultTheme?.presetId as string)
+        : DEFAULT_STATE.presetId,
+    };
     try {
       const saved = window.localStorage.getItem(STORAGE_KEY);
       if (saved) {
@@ -332,13 +339,15 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         setState(next);
         applyThemeToDom(next);
       } else {
-        applyThemeToDom(DEFAULT_STATE);
+        setState(siteDefault);
+        applyThemeToDom(siteDefault);
       }
     } catch {
-      applyThemeToDom(DEFAULT_STATE);
+      setState(siteDefault);
+      applyThemeToDom(siteDefault);
     }
     setHydrated(true);
-  }, []);
+  }, [defaultTheme?.mode, defaultTheme?.presetId]);
 
   // Apply and persist updates
   useEffect(() => {

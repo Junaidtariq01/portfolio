@@ -6,17 +6,20 @@ import ThemeCustomizer from "./ThemeCustomizer";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 const navLinks = [
   { name: "About", href: "/#about", id: "#about" },
   { name: "Services", href: "/#services", id: "#services" },
   { name: "Skills", href: "/#skills", id: "#skills" },
   { name: "Portfolio", href: "/#portfolio", id: "#portfolio" },
+  { name: "Tools", href: "/tools", id: "/tools" },
   { name: "Education", href: "/#education", id: "#education" },
   { name: "Contact", href: "/#contact", id: "#contact" },
 ];
 
 const Navbar = () => {
+  const pathname = usePathname();
   const [isOpenNav, setIsOpenNav] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("#hero");
@@ -112,7 +115,7 @@ const Navbar = () => {
         >
           <ul className="flex items-center gap-1 glass-pill rounded-full p-1">
             {navLinks.map((link) => {
-              const isActive = activeSection === link.id;
+              const isActive = activeSection === link.id || (link.id === "/tools" && pathname === "/tools");
               return (
                 <li key={link.name} className="relative">
                   <Link
@@ -209,7 +212,7 @@ const Navbar = () => {
                 <nav aria-label="Mobile navigation">
                   <ul className="flex flex-col gap-1">
                     {navLinks.map((link) => {
-                      const isActive = activeSection === link.id;
+                      const isActive = activeSection === link.id || (link.id === "/tools" && pathname === "/tools");
                       return (
                         <li key={link.name}>
                           <Link

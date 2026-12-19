@@ -9,26 +9,9 @@ import {
   Reveal,
 } from "@/components/ui/MotionPrimitives";
 
-const stats = [
-  {
-    id: "years-of-experience",
-    value: 2,
-    suffix: "+",
-    label: "Years of experience",
-    description: "Shipping full-stack web apps & AI integrations",
-    icon: Calendar,
-  },
-  {
-    id: "projects-done",
-    value: 10,
-    suffix: "+",
-    label: "Projects completed",
-    description: "From MERN platforms to agentic AI workflows",
-    icon: ShoppingBag,
-  },
-];
+type AboutContent = { heading: string; description: string; traits: string[]; button: string; image: string; stats: { id: string; value: number; suffix: string; label: string; description: string }[] };
 
-const About = () => {
+const About = ({ content }: { content: AboutContent }) => {
   const scrollToContact = () => {
     document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
   };
@@ -51,19 +34,15 @@ const About = () => {
             id="about-heading"
             className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[var(--text-heading)] leading-tight tracking-tight"
           >
-            Engineering with{" "}
-            <span className="text-gradient">Precision &amp; Creativity</span>
+            {content.heading}
           </h2>
 
           <p className="text-sm sm:text-base leading-7 text-[var(--text-body)]">
-            From UI/UX design to server logic and databases, I architect and
-            develop end-to-end solutions that are performant, maintainable, and
-            user-focused—bridging creative interfaces with rock-solid technical
-            foundations.
+            {content.description}
           </p>
 
           <div className="flex flex-wrap gap-2.5">
-            {["Clean Architecture", "Responsive UX", "AI Workflows", "Fast APIs"].map(
+            {content.traits.map(
               (trait) => (
                 <span
                   key={trait}
@@ -81,7 +60,7 @@ const About = () => {
               ariaLabel="Connect with Junaid Tariq"
               className="btn-gradient h-12 px-7 rounded-full text-sm font-bold inline-flex items-center gap-2"
             >
-              <span>Let&apos;s Collaborate</span>
+              <span>{content.button}</span>
               <ArrowRight className="w-4 h-4" />
             </MagneticButton>
           </div>
@@ -94,8 +73,8 @@ const About = () => {
               <Image
                 fill
                 sizes="(max-width: 768px) 90vw, 500px"
-                src="/images/about-desktop.webp"
-                alt="Junaid Tariq — Full Stack Engineer working on code and interfaces"
+                src={content.image}
+                alt="About me profile illustration"
                 className="object-contain drop-shadow-xl"
               />
             </div>
@@ -105,8 +84,8 @@ const About = () => {
 
       {/* Stats Glass Cards */}
       <div className="px-4 sm:px-6 lg:px-0 grid grid-cols-1 md:grid-cols-2 gap-6 w-full lg:w-[85%] max-w-7xl mx-auto">
-        {stats.map((stat, index) => {
-          const Icon = stat.icon;
+        {content.stats.map((stat, index) => {
+          const Icon = stat.id === "years-of-experience" ? Calendar : ShoppingBag;
           return (
             <Reveal
               key={stat.id}

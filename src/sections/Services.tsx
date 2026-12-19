@@ -4,58 +4,10 @@ import React from "react";
 import { Check, Code2, Laptop, Lightbulb, Palette } from "lucide-react";
 import { GlassCard, Reveal } from "@/components/ui/MotionPrimitives";
 
-const services = [
-  {
-    title: "Web Development",
-    description:
-      "Building responsive, performant, and scalable web applications using modern technologies and best practices.",
-    icon: Code2,
-    features: [
-      "Full-stack Development",
-      "Progressive Web Apps",
-      "E-commerce Solutions",
-      "API Development",
-    ],
-  },
-  {
-    title: "IoT and AI Integration",
-    description:
-      "Combining connected smart devices with artificial intelligence to analyze real-time data and enable intelligent automation.",
-    icon: Laptop,
-    features: [
-      "Intelligent task & process automation",
-      "Custom chatbot integrations",
-      "Tailored AI models & agent workflows",
-      "Cross-device mobile & desktop control",
-    ],
-  },
-  {
-    title: "UI/UX Design",
-    description:
-      "Designing intuitive and engaging user interfaces that elevate user experience and drive meaningful engagement.",
-    icon: Palette,
-    features: [
-      "User Interface Design",
-      "User Experience Design",
-      "Wireframing",
-      "Prototyping",
-    ],
-  },
-  {
-    title: "Technical Consulting",
-    description:
-      "Providing expert guidance on technology solutions, scalable architecture, and digital transformation.",
-    icon: Lightbulb,
-    features: [
-      "Architecture Planning",
-      "Technology Stack Selection",
-      "Performance Optimization",
-      "Best Practices Implementation",
-    ],
-  },
-];
+type ServicesContent = { heading: string; description: string; items: { title: string; description: string; icon: string; features: string[] }[] };
+const iconMap = { code: Code2, laptop: Laptop, palette: Palette, idea: Lightbulb };
 
-const Services = () => {
+const Services = ({ content }: { content: ServicesContent }) => {
   return (
     <section
       id="services"
@@ -73,19 +25,18 @@ const Services = () => {
             id="services-heading"
             className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[var(--text-heading)] leading-tight tracking-tight"
           >
-            What I Can <span className="text-gradient">Do For You</span>
+            {content.heading}
           </h2>
 
           <p className="text-sm sm:text-base leading-7 text-[var(--text-body)]">
-            From concept to deployment, I offer comprehensive solutions to help
-            bring your digital ideas to life.
+            {content.description}
           </p>
         </Reveal>
 
         {/* Services Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-          {services.map((service, index) => {
-            const Icon = service.icon;
+        {content.items.map((service, index) => {
+            const Icon = iconMap[service.icon as keyof typeof iconMap] ?? Code2;
             return (
               <Reveal
                 key={service.title}

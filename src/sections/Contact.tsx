@@ -7,6 +7,8 @@ import {
   AlertCircle,
   Loader2,
   Mail,
+  Phone,
+  MapPin,
   Send,
   Sparkles,
 } from "lucide-react";
@@ -57,7 +59,9 @@ type FieldErrors = {
   message?: string;
 };
 
-const Contact = () => {
+type ContactContent = { email: string; phone: string; location: string; description: string; availability: string; socials: { name: string; url: string }[] };
+
+const Contact = ({ content }: { content: ContactContent }) => {
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
@@ -372,13 +376,12 @@ const Contact = () => {
                   Contact Information
                 </h3>
                 <p className="text-sm text-[var(--text-muted)]">
-                  Prefer email or social DMs? Reach out anytime—I typically
-                  respond within 24 hours.
+                  {content.description}
                 </p>
               </div>
 
               <a
-                href="mailto:thejunaidtariq@gmail.com"
+                href={`mailto:${content.email}`}
                 className="group flex items-center gap-4 p-4 rounded-2xl border border-[var(--border-glass)] bg-white/[0.03] hover:border-[var(--border-glass-hover)] transition-all"
               >
                 <span
@@ -395,16 +398,25 @@ const Contact = () => {
                     Email
                   </p>
                   <p className="text-sm sm:text-base font-medium text-[var(--text-heading)] break-all">
-                    thejunaidtariq@gmail.com
+                    {content.email}
                   </p>
                 </div>
               </a>
 
+              {content.phone && <a href={`tel:${content.phone}`} className="group flex items-center gap-4 p-4 rounded-2xl border border-[var(--border-glass)] bg-white/[0.03] hover:border-[var(--border-glass-hover)] transition-all">
+                <span className="p-3.5 rounded-xl text-white shrink-0 shadow-md" style={{ background: "linear-gradient(135deg, var(--accent), var(--accent-2))" }}><Phone className="w-5 h-5" /></span>
+                <div><p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">Phone</p><p className="text-sm sm:text-base font-medium text-[var(--text-heading)]">{content.phone}</p></div>
+              </a>}
+
+              {content.location && <div className="flex items-center gap-4 p-4 rounded-2xl border border-[var(--border-glass)] bg-white/[0.03]">
+                <span className="p-3.5 rounded-xl text-white shrink-0 shadow-md" style={{ background: "linear-gradient(135deg, var(--accent), var(--accent-2))" }}><MapPin className="w-5 h-5" /></span>
+                <div><p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">Location</p><p className="text-sm sm:text-base font-medium text-[var(--text-heading)]">{content.location}</p></div>
+              </div>}
+
               <div className="glass-pill rounded-2xl p-4 flex items-center gap-3">
                 <Sparkles className="w-5 h-5 text-[var(--accent-2)] shrink-0" />
                 <p className="text-xs sm:text-sm text-[var(--text-body)]">
-                  Open to freelance web apps, AI agent integrations, and
-                  engineering collaborations.
+                  {content.availability}
                 </p>
               </div>
 
@@ -413,7 +425,7 @@ const Contact = () => {
                   Connect With Me
                 </h4>
                 <div className="flex flex-wrap gap-3">
-                  {socialLinks.map((link) => (
+                  {content.socials.map((link) => (
                     <motion.a
                       key={link.name}
                       href={link.url}
@@ -424,7 +436,7 @@ const Contact = () => {
                       className="btn-glass p-3.5 rounded-2xl inline-flex items-center gap-2 text-sm font-medium"
                       aria-label={`Visit my ${link.name} profile`}
                     >
-                      {link.icon}
+                      {socialLinks.find((social) => social.name === link.name)?.icon}
                       <span className="hidden sm:inline text-xs">
                         {link.name}
                       </span>
