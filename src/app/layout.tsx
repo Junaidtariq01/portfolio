@@ -83,7 +83,7 @@ export default async function RootLayout({
           <MotionProvider>
             <InitialPageLoader />
             <AmbientBackground />
-            <CustomCursor />
+            {/* <CustomCursor /> */}
             <Navbar />
             {children}
             <GeminiAssistant />
